@@ -3922,6 +3922,7 @@ function pAbout(){
   function num(v){ return v<10 ? WORD[v] : String(v); }
   /* the brand book's own colours, so the four values are keyed by GEMS' palette
      rather than by a decorative rule that means nothing */
+  var F=figures();
   var VCOL=["#8E1558","#025E63","#1E3D8F","#002B64"];
   var VALUES=[["Excellence","The highest standards in everything we do."],
     ["One Team","Together, we achieve more."],
@@ -4018,9 +4019,14 @@ function pAbout(){
       '<a class="onw" href="#/leadership"><span class="t">Leadership team</span>'+
       '<span class="d">The people who run GEMS Education in India, '+
       'under the founder of the group.</span><span class="arw" aria-hidden="true">&rarr;</span></a>'+
+      /* The published figure, not the open network. This counted campuses on the
+         map, so it read 16 across 14 while the home kick two clicks away said 30
+         across 17. It says "schools" rather than "campuses" because 14 of the 30
+         are unannounced sites with no page to visit, and it keeps schools, cities
+         and boards in one sentence because that is how GEMS signed the line. */
       '<a class="onw" href="#/schools"><span class="t">Our schools</span>'+
-      '<span class="d">'+net.length+' campuses across '+num(Object.keys(cities).length)+
-      ' cities, teaching '+num(boards().length)+' boards.</span>'+
+      '<span class="d">'+F.schools+' schools across '+num(F.cities)+
+      ' cities, teaching '+num(F.boards)+' boards.</span>'+
       '<span class="arw" aria-hidden="true">&rarr;</span></a>');
 }
 
