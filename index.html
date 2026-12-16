@@ -4409,15 +4409,23 @@ function pCareers(){
   var cities=Object.keys(by).sort();
   var WORD=["zero","one","two","three","four","five","six","seven","eight","nine"];
   function num(v){ return v<10 ? WORD[v] : String(v); }
+  function cap(t){ return t.charAt(0).toUpperCase()+t.slice(1); }
+  var multiBoard=net.filter(function(r){
+    return curOfCampus(r).filter(isBoard).length>1; }).length;
 
   /* the functions a school group hires into. the right hand scope is computed off
      the live network, so every row carries a different value and the block still
      reads at fifty campuses. */
   var FN=[
-   ["Teaching","CBSE, IB and Cambridge sections",
+   /* This row named "CBSE, IB and Cambridge sections", which left out the two
+      boards a teacher is least likely to find elsewhere in the group: ICSE at
+      Vikhroli and State Board at Tuni. It also said two boards sit on one campus
+      at Modern Academy, true but arbitrary, since four campuses teach two. All
+      three now come off boards() and the network. */
+   ["Teaching",cap(num(boards().length))+" boards",
     "Subject teachers, homeroom teachers, special educators, librarians and coaches. "+
-    num(boards().length)+" boards run inside the group, and two of them sit on one campus "+
-    "at GEMS Modern Academy."],
+    "The group teaches "+andList(boards())+", and "+num(multiBoard)+" campuses "+
+    "teach more than one."],
    ["School leadership","Across "+num(BRANDS.length)+" school brands",
     "Principals, vice principals, heads of section and heads of department. A leader "+
     "moving between brands moves between different school models without leaving the group."],
