@@ -1333,6 +1333,11 @@ body.menu-open{overflow:hidden}
 .face .pf img{position:absolute;left:50%;bottom:0;width:100%;height:auto;
   border-radius:0 0 24px 24px;transform:translateX(-50%);
   transition:transform .55s cubic-bezier(.22,1,.36,1)}
+/* a leader with no usable headshot yet. The same tinted tile with the initials
+   set in it, rather than a grey silhouette, which reads as a broken image. */
+.face .pf.np{display:flex;align-items:center;justify-content:center;
+  font-size:clamp(30px,3vw,46px);font-weight:600;letter-spacing:-.03em;
+  color:rgba(0,43,100,.7)}
 .face:hover .pf{background:rgba(0,163,224,.26)}
 .face:hover .pf img{transform:translateX(-50%) translateY(-7px)}
 .face .nm{display:block;font-size:clamp(14.5px,1.15vw,17px);font-weight:600;letter-spacing:-.018em;
@@ -2666,6 +2671,10 @@ var FOUNDER=["Sunny Varkey","Founder, GEMS Education","varkey",
 var LEADERS=[
  ["Francis Joseph","Group CEO, India","francis"],
  ["Sandeep Pawar","Chief Project Officer","pawar"],
+ /* On GEMS' chart and nowhere else: not on their leadership page, and the only
+    picture of him is a 55 pixel thumbnail on the chart itself. No portrait key,
+    so the wall sets his initials until a usable headshot arrives. */
+ ["T.K. Arunachalam","Chief Operation Officer",""],
  ["Dr. Amrita Vohra","Chief Learning Officer","vohra"],
  ["Jitendra Sukhani","Chief Financial Officer","sukhani"],
  ["Dr. Ashok Pandey","Lead Mentor","pandey"],
@@ -4034,6 +4043,12 @@ function wireGlobe(){
   io.observe(g);
 }
 
+/* "T.K. Arunachalam" gives TA: the first letter of the first name part and of
+   the family name, with the initials' full stops thrown away. */
+function initials(name){
+  var p=name.replace(/[.]/g,"").split(/\s+/).filter(Boolean);
+  return ((p[0]||"").charAt(0)+(p.length>1?p[p.length-1].charAt(0):"")).toUpperCase();
+}
 function pLeadership(){
   return head([["Home","#/"],["About us","#/about"],["Leadership team",null]],
     '<b>The People Shaping</b><br>the Future of Education.',
@@ -4057,8 +4072,11 @@ function pLeadership(){
     blk("",lead('<b>Corporate leadership.</b>',
       "A team of dedicated experts working together to shape the future of education.")+
       '<div class="fwall">'+LEADERS.map(function(l){
-        return '<div class="face"><span class="pf"><img src="'+FACES[l[2]]+'" alt="'+esc(l[0])+
-          '" loading="lazy"></span>'+
+        return '<div class="face">'+(l[2]
+          ? '<span class="pf"><img src="'+FACES[l[2]]+'" alt="'+esc(l[0])+
+            '" loading="lazy"></span>'
+          : '<span class="pf np" role="img" aria-label="'+esc(l[0])+
+            '">'+esc(initials(l[0]))+'</span>')+
           '<span class="nm">'+esc(l[0])+'</span>'+
           '<span class="ti">'+esc(l[1])+'</span></div>';
       }).join("")+'</div>')+
