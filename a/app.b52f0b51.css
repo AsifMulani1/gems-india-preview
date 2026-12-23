@@ -1,0 +1,2017 @@
+/* Jost, self hosted. Served from Google Fonts until 23 Dec 2026, which
+   put a third party request on the critical path of a children's education site
+   and told that third party every visitor's address. One variable file per
+   subset covers 300 to 900, so this is 44 KB for the whole site. */
+@font-face{font-family:Jost;font-style:normal;font-weight:300 900;font-display:swap;
+  src:url(/gems-india-preview/a/jost-latin-ext.7a55c062.woff2) format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,
+    U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,
+    U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Jost;font-style:normal;font-weight:300 900;font-display:swap;
+  src:url(/gems-india-preview/a/jost-latin.180347d9.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,
+    U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+
+:root{
+  --navy:#002B64;
+  --navy-d:#001B40;
+  --line:#00A3E0;
+  --f:"Jost",system-ui,-apple-system,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--navy);color:#fff;font-family:var(--f);overflow-x:hidden}
+img{display:block;max-width:100%}
+button,a{font:inherit;color:inherit;background:none;border:0;text-decoration:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--line);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- header ---------- */
+.hd{position:relative;z-index:5;height:clamp(76px,8vh,104px);display:grid;
+  grid-template-columns:1fr auto 1fr;align-items:center;padding-inline:clamp(18px,3vw,40px)}
+.hd .left{justify-self:start}
+.hd .mark{justify-self:center}
+.hd .right{justify-self:end;display:flex;align-items:center;gap:10px}
+.hd .mark img{height:clamp(30px,3vw,44px);width:auto;filter:brightness(0) invert(1)}
+.pill{border:1.5px solid rgba(255,255,255,.4);border-radius:40px;padding:11px 22px;font-size:13px;
+  font-weight:600;letter-spacing:.04em;transition:.18s;white-space:nowrap}
+.pill:hover{background:#fff;color:var(--navy);border-color:#fff}
+.sel{display:flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.4);border-radius:8px;
+  padding:11px 16px;font-size:13.5px;color:rgba(255,255,255,.82);transition:.18s}
+.sel:hover{border-color:rgba(255,255,255,.6);color:#fff}
+.sel svg{width:11px;height:11px;opacity:.8}
+.burger{width:44px;height:44px;border-radius:50%;background:#1E3468;display:grid;place-items:center;
+  border:1.5px solid rgba(255,255,255,.4);transition:.18s}
+.burger:hover{background:#2A4480}
+.burger span{display:block;width:16px;height:1.5px;background:#fff;margin:2.5px auto;border-radius:2px}
+@media(max-width:760px){.hd .left{display:none}.hd{grid-template-columns:auto 1fr auto}
+  .hd .mark{justify-self:start;padding-left:4px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:calc(100vh - clamp(76px,8vh,104px));min-height:520px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rule{position:absolute;left:0;right:0;height:1.5px;background:var(--line);z-index:4}
+.band .rule.top{top:0}
+.band .rule.bot{bottom:0}
+.media{position:absolute;inset:0;z-index:0;overflow:hidden;background:#0A1226}
+.media img,.media video{width:100%;height:100%;object-fit:cover}
+.media video{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.media video.on{opacity:1}
+.media::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,18,38,.62) 0%,rgba(10,18,38,.28) 34%,rgba(10,18,38,.30) 62%,rgba(10,18,38,.88) 100%)}
+.band{position:relative;z-index:2;width:100%;height:clamp(200px,28vh,280px)}
+.rule.top{top:0}.rule.bot{bottom:0}
+.rule{opacity:.85}
+
+/* The line arrives and then rests. It used to scroll for ever, and a loop cannot
+   keep a sentence whole: with two copies running past a window, a complete copy
+   is only ever guaranteed when each copy is at most half the viewport wide, and
+   at headline size it is wider than the whole viewport. So the message comes to
+   rest in one piece, centred, wrapping on a narrow screen, and the motion is
+   spent on arriving rather than on never stopping. */
+.line{position:absolute;inset:0;z-index:3;display:flex;align-items:center;
+  justify-content:center;padding:0 clamp(16px,4vw,48px);pointer-events:none}
+.track{display:block;text-align:center;max-width:100%}
+/* the second copy existed only to make the loop seamless */
+.track > *:nth-child(n+2),.track .sep{display:none}
+.track h1{margin:0;font-size:clamp(34px,6.4vw,92px);font-weight:300;letter-spacing:-.015em;
+  line-height:1.04;color:#fff;text-wrap:balance;text-shadow:0 3px 30px rgba(6,12,28,.55);
+  animation:hlin 1s cubic-bezier(.22,.7,.28,1) both}
+.track h1 b{font-weight:700}
+@keyframes hlin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){ .track h1{animation:none} }
+/* A 1285px line scrolling through a 390px window means the sentence is never on
+   screen in one piece: on a phone you only ever read a fragment of it. Below 760
+   the line stops, loses its duplicate and its separator, and wraps. */
+@media(max-width:760px){
+  .band{height:auto;padding-block:clamp(22px,5vw,34px)}
+  /* .line is absolute, so with a static band the text left the box entirely and
+     the two rules cut straight through the headline */
+  .line{position:static;justify-content:center}
+  .track{animation:none;display:block;white-space:normal;text-align:center}
+  .track > *:nth-child(n+2){display:none}
+  .track .sep{display:none}
+  .track h1{display:block;padding-right:0;line-height:1.06;
+    font-size:clamp(34px,9.6vw,50px);letter-spacing:-.028em}
+}
+
+/* ---------- below the band ---------- */
+.under{position:absolute;left:0;right:0;bottom:clamp(26px,5vh,54px);z-index:5;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  padding-inline:clamp(18px,3vw,40px)}
+.kick{display:flex;align-items:center;gap:13px;font-size:12px;font-weight:600;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(255,255,255,.66)}
+.kick i{width:34px;height:1px;background:rgba(255,255,255,.4);display:block}
+.cta{display:inline-flex;align-items:center;gap:11px;background:#fff;color:var(--navy);
+  padding:15px 28px;border-radius:40px;font-size:14px;font-weight:700;letter-spacing:.02em;transition:.18s}
+.cta:hover{background:var(--line);color:#04223A}
+.cta svg{width:14px;height:14px}
+@media(max-width:700px){.under{flex-direction:column;align-items:flex-start;gap:16px}}
+
+/* ---------- statement ---------- */
+
+
+/* ---------- schools ---------- */
+.schools .head{padding:0 clamp(18px,3vw,40px) clamp(30px,4vw,54px);max-width:1520px;margin:0 auto;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:26px;flex-wrap:wrap}
+.schools .l{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(0,43,100,.72)}
+/* wayfinder: a city index that holds at any N, plus a fixed number of photographs */
+.srch{position:relative;max-width:460px}
+.srch input{width:100%;font:inherit;font-size:16px;color:var(--navy);background:#fff;border-radius:999px;
+  border:1px solid rgba(0,43,100,.12);padding:15px 22px 15px 48px}
+.srch input::placeholder{color:rgba(0,43,100,.72)}
+.srch input:focus{outline:none;border-color:var(--line)}
+.srch svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:17px;height:17px;
+  color:rgba(0,43,100,.72);pointer-events:none}
+.mapwrap .land path{fill:#D9DDE8;stroke:#F1F1F1;stroke-width:1.4;stroke-linejoin:round}
+.mapwrap .clab{fill:rgba(0,43,100,.72);font-size:21px;font-weight:600;pointer-events:none}
+.pin circle.dot{fill:var(--line);transition:fill .18s}
+.pin circle.halo{fill:var(--line);opacity:0;transition:opacity .2s}
+.pin.soon circle.dot{fill:#fff;stroke:var(--line);stroke-width:5}
+.pin.on circle.dot{fill:#00A3E0}
+.pin.on circle.halo{opacity:.18}
+.maplab.on{opacity:1}
+.prev{display:block;padding-top:clamp(20px,2.5vw,30px)}
+.prev .im{position:relative;aspect-ratio:4/3;overflow:hidden;background:#D9DDE8;display:block}
+.prev .im img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.prev .im::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,14,30,0) 52%,rgba(8,14,30,.78) 100%)}
+.prev .cap{position:absolute;left:0;bottom:0;z-index:2;padding:18px 20px;color:#fff}
+.prev .nm{display:block;font-size:17px;font-weight:600;letter-spacing:-.018em}
+.prev .ct{display:block;font-size:13.5px;font-weight:300;opacity:.85;padding-top:3px}
+.prev .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;border:1px solid rgba(255,255,255,.4);padding:3px 9px;margin-bottom:9px}
+.prev .hint{display:block;font-size:12.5px;color:rgba(0,43,100,.72);padding-top:10px}
+
+.maplegend i.hollow{background:#fff;border:2px solid var(--line)}
+@media(max-width:900px){.geo{grid-template-columns:1fr}.mapwrap{max-width:360px;margin:0 auto}}
+
+.cities a:hover,.cities a.hot{color:#00A3E0;padding-left:8px}
+.cities a.none{opacity:.3;pointer-events:none}
+@media(max-width:900px){.cities{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.cities{grid-template-columns:1fr}}
+
+.tiles{display:grid;grid-template-columns:repeat(12,1fr);gap:2px}
+.tile{position:relative;display:block;overflow:hidden;background:#0A1226}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.8,.3,1)}
+.tile:hover img{transform:scale(1.045)}
+.tile::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,14,30,0) 42%,rgba(8,14,30,.82) 100%)}
+.tile .cap{position:absolute;left:0;bottom:0;z-index:2;padding:clamp(18px,2vw,30px);color:#fff}
+.tile .nm{display:block;font-size:clamp(15px,1.3vw,21px);font-weight:600;letter-spacing:-.018em;line-height:1.15}
+.tile .ct{display:block;font-size:13.5px;font-weight:300;opacity:.86;padding-top:5px}
+.tile.soon img{filter:saturate(.25) brightness(.62)}
+.tile.soon .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,.4);padding:4px 10px;margin-bottom:10px}
+.t6{grid-column:span 6;aspect-ratio:16/10}
+.t4{grid-column:span 4;aspect-ratio:1}
+.t3{grid-column:span 3;aspect-ratio:3/4}
+.t12{grid-column:span 12;aspect-ratio:3/1}
+@media(max-width:820px){.tiles{grid-template-columns:repeat(2,1fr)}
+  .t6,.t4,.t3{grid-column:span 1;aspect-ratio:4/3}.t12{grid-column:span 2;aspect-ratio:16/9}}
+@media(max-width:520px){.tiles{grid-template-columns:1fr}
+  .t6,.t4,.t3,.t12{grid-column:span 1;aspect-ratio:4/3}}
+
+/* ---------- school brands ---------- */
+.brands{background:#F1F1F1;color:var(--navy);padding-block:clamp(60px,8vw,120px)}
+.brands .in{max-width:1520px;margin:0 auto;padding-inline:clamp(18px,3vw,40px)}
+.brands h2{margin:0;font-size:clamp(23px,3vw,44px);font-weight:300;letter-spacing:-.025em;
+  line-height:1.16}
+.brands h2 b{font-weight:700}
+
+.btile .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(18px,2vw,26px);color:#fff}
+.btile .bn{display:block;font-size:clamp(17px,1.55vw,23px);font-weight:600;letter-spacing:-.022em;line-height:1.16}
+.btile .bc{display:block;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.72);padding-top:7px}
+.btile .bt{position:absolute;top:clamp(14px,1.6vw,20px);right:clamp(14px,1.6vw,20px);z-index:2;
+  font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fff;
+  border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 12px}
+@media(max-width:940px){.btiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.btiles{grid-template-columns:1fr}.btile{aspect-ratio:16/10}}
+
+
+/* ---------- atlas: the network, drawn ---------- */
+.atlas{position:relative;background:#002B64}
+.atlas .stage{min-height:100vh;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;align-items:center;
+  gap:clamp(20px,4vw,60px);padding:clamp(56px,7vh,96px) clamp(18px,5vw,90px) clamp(34px,5vh,56px)}
+.atlas .pills{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;
+  opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.atlas .pills.on{opacity:1;transform:none}
+.atlas .pills a{display:inline-flex;align-items:center;gap:8px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.4);color:rgba(255,255,255,.86);
+  padding:9px 16px;font-size:13.5px;font-weight:500;letter-spacing:-.01em;transition:.18s}
+.atlas .pills a:hover{background:#fff;color:var(--navy);border-color:#fff}
+.atlas .pills em{font-style:normal;font-size:11.5px;opacity:.55;font-variant-numeric:tabular-nums}
+.atlas .pills a.all{border-color:transparent;color:#00A3E0;padding-left:10px}
+.atlas .pills a.all:hover{background:transparent;color:#fff}
+.atlas .copy{max-width:38ch;z-index:2}
+.atlas h2{margin:0;color:#fff;
+  font-size:clamp(30px,4.1vw,64px);font-weight:300;letter-spacing:-.04em;line-height:1.06;
+  white-space:nowrap}
+.atlas h2 b{font-weight:800;font-variant-numeric:tabular-nums}
+.atlas .sub{color:rgba(255,255,255,.6);font-size:clamp(15px,1.3vw,19px);font-weight:300;
+  line-height:1.55;padding-top:clamp(14px,1.6vw,22px)}
+/* the plan, set apart from the count of what is open rather than added to it */
+.atlas .copy .more{margin:12px 0 0;font-size:14.5px;font-weight:300;
+  color:rgba(255,255,255,0.62)}
+.atlas .copy .more b{font-weight:600;color:#7FD3F5}
+/* the brand blue is the right weight on white and disappears on the navy here,
+   which is what the lighter tint in the book exists for */
+.atlas .pins .apin.dev .d{fill:#002B64;stroke:#7FD3F5;stroke-width:3.5;stroke-dasharray:6 4.5}
+.atlas .pins .apin.dev .k{display:none}
+.atlas .pins .apin.dev .mk{transform:scale(calc(var(--s,.5) * .72))}
+/* same rule as the finder: weight, not tint, so the number stays legible */
+.atlas .pins .apin .alab .cn{font-weight:700}
+.atlas .pins .apin.dev{opacity:.76}
+.atlas .pins .apin.dev:hover{opacity:1}
+.atlas .cta{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(20px,2.4vw,32px);
+  background:#fff;color:var(--navy);border-radius:999px;padding:14px 26px;
+  font-size:14px;font-weight:600;letter-spacing:.02em;transition:.18s}
+.atlas .cta:hover{background:#00A3E0;color:#fff}
+.atlas .cta svg{width:14px;height:14px}
+.atlas .copy > *{opacity:0;transform:translateY(16px);
+  transition:opacity .6s cubic-bezier(.22,.7,.28,1),transform .6s cubic-bezier(.22,.7,.28,1)}
+.atlas .copy.on > *{opacity:1;transform:none}
+.atlas .copy.on .l{transition-delay:0ms}
+.atlas .copy.on h2{transition-delay:80ms}
+.atlas .copy.on .sub{transition-delay:160ms}
+.atlas .copy.on .cta{transition-delay:280ms}
+
+.atlas .map{position:relative;justify-self:center;height:min(78vh,720px);display:flex;align-items:center}
+.atlas .map svg{height:100%;width:auto;max-width:100%;overflow:visible;display:block}
+.atlas .land path{fill:#1E3D8F;fill-opacity:var(--fill,0);stroke:#00A3E0;stroke-width:1.5;
+  stroke-linejoin:round;stroke-opacity:.85;vector-effect:non-scaling-stroke}
+.atlas .apin{opacity:0;pointer-events:none}
+.atlas .apin.lit{cursor:pointer}
+.atlas .apin.lit .hit,.atlas .apin.lit .mkw,.atlas .apin.lit .alab{pointer-events:all}
+.atlas .apin .hit{fill:transparent}
+.atlas .apin.lit:hover .d,.atlas .apin.lit:focus .d{fill:#fff}
+.atlas .apin.lit:hover .k,.atlas .apin.lit:focus .k{fill:#002B64}
+.atlas .apin.lit:hover .halo,.atlas .apin.lit:focus .halo{opacity:.34}
+.atlas .apin.lit:hover .alab,.atlas .apin.lit:focus .alab{fill:#fff}
+.atlas .apin .halo,.atlas .apin .d,.atlas .apin .k,.atlas .apin .alab{transition:fill .18s,opacity .18s}
+/* the pin lands on its point, so it grows from the point and not from its middle */
+.atlas .apin .mk{transform:scale(var(--s,.5));transform-origin:bottom center;
+  transform-box:fill-box}
+.atlas .apin .d{fill:#00A3E0}
+.atlas .apin .ring{fill:none;stroke:none}
+.atlas .apin.more .ring{stroke:#7FD3F5;stroke-width:2.5;stroke-dasharray:5.5 4.5;opacity:.72}
+.atlas .apin.lit:hover .ring,.atlas .apin.lit:focus .ring{stroke:#FFFFFF;opacity:.85}
+.atlas .apin .k{fill:#002B64}
+.atlas .apin.soon .d{fill:#002B64;stroke:#00A3E0;stroke-width:3}
+.atlas .apin.soon .k{fill:#00A3E0}
+.atlas .apin .halo{fill:#00A3E0;opacity:.16;transform:scale(var(--s,.5));
+  transform-origin:center;transform-box:fill-box}
+.atlas .alab{fill:rgba(255,255,255,.82);font-size:24px;font-weight:600;letter-spacing:-.01em}
+.atlas .alab.w{text-anchor:end}
+@media(max-width:900px){
+  .atlas .stage{grid-template-columns:1fr;align-content:center;gap:clamp(14px,3vw,26px);
+    padding:clamp(70px,12vh,110px) 22px clamp(46px,8vh,72px)}
+  .atlas .copy{max-width:none}
+  .atlas .map{height:46vh;justify-self:center}
+  .atlas .pills{justify-content:flex-start}
+  .atlas .alab{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  .atlas .stage{min-height:0;padding-block:clamp(60px,9vw,120px)}
+  .atlas .map{height:min(70vh,520px)}
+  .atlas .copy > *{opacity:1;transform:none}
+  .atlas .apin{opacity:1}
+}
+
+/* ---------- choose by board ----------
+   The block answers the question a parent actually asks, which board and where,
+   rather than describing the company's brand portfolio. The marks sit quietly
+   underneath so the six identities support the claim instead of contradicting it. */
+.brands{background:#fff;color:var(--navy);padding-block:clamp(56px,7.5vw,116px)}
+.brands .in{max-width:1520px;margin:0 auto;padding-inline:clamp(18px,3vw,40px)}
+.brands h2{margin:0;font-size:clamp(23px,3vw,44px);font-weight:300;letter-spacing:-.025em;
+  line-height:1.16}
+.brands h2 b{font-weight:700}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:clamp(10px,1.2vw,16px);
+  padding-top:clamp(30px,3.6vw,52px)}
+/* The tiles used to end in a big campus count. It turned a list of what GEMS
+   teaches into a league table, with CBSE on 11 and three boards on 1, which is a
+   fact about where the group has grown rather than anything a parent is choosing
+   between. The number is gone and the card is sized to its own text again. */
+.board{border-radius:22px;background:#F1F1F1;padding:clamp(22px,2.4vw,34px);display:flex;
+  flex-direction:column;min-height:clamp(104px,8.4vw,124px);text-decoration:none;color:var(--navy);
+  transition:background .25s,color .25s,transform .25s cubic-bezier(.2,.7,.3,1)}
+.board:hover{background:var(--navy);color:#fff;transform:translateY(-4px)}
+.board .t{display:block;font-size:clamp(20px,2.1vw,29px);font-weight:600;letter-spacing:-.03em;
+  line-height:1.1}
+@media(max-width:900px){.boards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.boards{grid-template-columns:1fr}.board{min-height:0}}
+
+.blede{font-size:clamp(16px,1.5vw,21px);font-weight:300;line-height:1.5;
+  color:rgba(0,43,100,.72);padding-top:clamp(12px,1.4vw,18px);max-width:52ch}
+.bnote{font-size:clamp(15px,1.4vw,19px);font-weight:300;line-height:1.6;color:rgba(0,43,100,.72);
+  padding-top:clamp(24px,2.6vw,36px);max-width:78ch}
+.bnote b{font-weight:600;color:var(--navy)}
+
+.marks{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(22px,2.8vw,42px);
+  margin-top:clamp(30px,3.4vw,48px);padding-top:clamp(26px,3vw,40px);
+  border-top:1px solid rgba(0,43,100,.12)}
+.marks img{height:calc(clamp(34px,3.6vw,50px) * var(--s,1));width:auto;max-width:215px;
+  object-fit:contain}
+
+/* ---------- the band between the brands and the founder ---------- */
+/* Replaced a five tile bento. The page above this is all evidence that recomputes
+   itself, so a grid of adjectives read as a different website; and it was the third
+   rounded grey card grid in a row. One photograph, one line, one link. The scrim is
+   tuned against the lightest pixel the photograph puts behind the type, measured,
+   not judged by eye: 6.45:1 at 1440 and 7.70:1 at 1024. */
+.bleed{position:relative;height:clamp(380px,46vw,560px);overflow:hidden;background:var(--navy)}
+/* the 1.33 source into a 2.6 band crops hard vertically; 30% cut the top of the
+   nearer child's head, 20% keeps both heads whole */
+.bleed img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.bleed .sc{position:absolute;inset:0;
+  background:linear-gradient(100deg,rgba(0,27,64,.95) 0%,rgba(0,27,64,.88) 38%,
+    rgba(0,27,64,.22) 74%,rgba(0,27,64,0) 100%)}
+.bleed .cp{position:absolute;inset:0;display:flex;align-items:center}
+.bleed .cp .in{width:100%;max-width:1520px;margin:0 auto;padding-inline:clamp(18px,3vw,40px)}
+.bleed .ov{display:block;font-size:11.5px;font-weight:800;letter-spacing:.2em;
+  text-transform:uppercase;color:#7FD3F5;padding-bottom:18px}
+.bleed q{display:block;max-width:19ch;font-size:clamp(28px,3.9vw,58px);font-weight:300;
+  letter-spacing:-.042em;line-height:1.08;color:#fff;quotes:none}
+.bleed q b{font-weight:800}
+.bleed .go{display:inline-block;margin-top:clamp(22px,2.6vw,34px);background:#fff;
+  color:var(--navy);border-radius:999px;padding:14px 26px;font-size:13.5px;font-weight:700;
+  text-decoration:none;transition:background .18s}
+.bleed .go:hover{background:#7FD3F5}
+@media(max-width:820px){
+  /* Side lighting cannot work when the type runs the full width, and darkening the
+     photograph enough to carry the eyebrow turned it to mud: it still measured
+     3.57:1. So the phone stops overlaying and stacks instead, photograph above,
+     type on solid navy below. Contrast stops being a tuning problem. */
+  .bleed{height:auto;display:block}
+  .bleed img{height:clamp(240px,52vw,340px)}
+  .bleed .sc{display:none}
+  .bleed .cp{position:static;display:block;background:var(--navy);
+    padding:clamp(26px,5vw,38px) 0 clamp(30px,6vw,44px)}
+  .bleed q{max-width:none;font-size:clamp(27px,6.4vw,38px)}
+}
+
+/* ---------- founder ---------- */
+.fnd{background:var(--navy);color:#fff;padding-block:clamp(64px,9vw,140px)}
+.fnd .in{max-width:1520px;margin:0 auto;padding-inline:clamp(18px,3vw,40px);
+  display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);
+  gap:clamp(30px,6vw,96px);align-items:center}
+.fnd .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#001B40}
+/* height:100% on a static child of an aspect-ratio box does not reliably resolve:
+   the image came out 390px tall in a 450px frame, leaving navy above and below.
+   Positioning it to the frame makes the fill independent of how that height is
+   computed. Same fix as the schools preview panel. */
+.fnd .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:50% 16%}
+.fnd blockquote{margin:0;font-size:clamp(22px,2.9vw,44px);font-weight:300;line-height:1.24;
+  letter-spacing:-.028em;padding-top:clamp(18px,2.4vw,30px);max-width:22ch}
+.fnd blockquote b{font-weight:700}
+.fnd .by{display:flex;align-items:center;gap:14px;padding-top:clamp(26px,3.4vw,44px)}
+.fnd .by i{display:block;width:36px;height:1px;background:var(--line)}
+.fnd .by b{display:block;font-size:16px;font-weight:600}
+.fnd .by span{display:block;font-size:13.5px;color:rgba(255,255,255,.55);padding-top:2px}
+/* 16/10 here cut a standing portrait across the forehead and the forearms, so the
+   frame keeps its shape at every width. The cap is wider than a phone's content
+   column on purpose: at 300px the photo stopped short of the right edge of the
+   quote beneath it and read as misaligned. */
+@media(max-width:860px){.fnd .in{grid-template-columns:1fr}
+  .fnd .ph{max-width:420px}}
+
+/* a primary and a secondary action, the way Apple pairs Learn more with Buy */
+.acts{display:flex;align-items:center;gap:clamp(16px,2.4vw,28px);flex-wrap:wrap;padding-top:clamp(24px,3vw,40px)}
+.acts .pri{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;
+  border-radius:999px;padding:15px 30px;font-size:14px;font-weight:600;letter-spacing:.02em;transition:.18s}
+.acts .pri:hover{background:#00A3E0}
+.acts .sec{font-size:14px;font-weight:600;color:var(--navy);border-bottom:1.5px solid rgba(0,43,100,.12);
+  padding-bottom:4px;transition:.18s}
+.acts .sec:hover{color:#00A3E0;border-bottom-color:var(--line)}
+.dark-acts .pri{background:#fff;color:var(--navy)}
+.dark-acts .pri:hover{background:var(--line);color:#04223A}
+.dark-acts .sec{color:#fff;border-bottom-color:rgba(255,255,255,.4)}
+.dark-acts .sec:hover{color:var(--line);border-bottom-color:var(--line)}
+
+sup.fm{font-size:.48em;font-weight:700;vertical-align:super;color:var(--line);padding-left:.18em;letter-spacing:0}
+.fnotes{padding-top:clamp(30px,4vw,52px);display:flex;flex-direction:column;gap:8px;max-width:76ch}
+.fnotes p{font-size:12.5px;font-weight:300;line-height:1.55;color:rgba(0,43,100,.72)}
+.fnotes b{font-weight:700;color:rgba(0,43,100,.72);padding-right:6px}
+
+/* ---------- close ---------- */
+.close{background:#F1F1F1;color:var(--navy);padding-block:clamp(66px,9vw,140px)}
+.close .in{max-width:1520px;margin:0 auto;padding-inline:clamp(18px,3vw,40px);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(26px,4vw,60px);flex-wrap:wrap}
+.close h2{margin:0;font-size:clamp(26px,4vw,62px);font-weight:300;letter-spacing:-.035em;
+  line-height:1.08;padding-top:16px;max-width:15ch}
+.close h2 b{font-weight:700}
+.close .acts{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.cbtn{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;
+  border-radius:999px;padding:16px 32px;font-size:14px;font-weight:600;letter-spacing:.02em;transition:.18s}
+.cbtn:hover{background:#00A3E0}
+.clink{font-size:14px;font-weight:600;color:var(--navy);border-bottom:1.5px solid rgba(0,43,100,.12);
+  padding-bottom:4px;transition:.18s}
+.clink:hover{color:#00A3E0;border-bottom-color:var(--line)}
+
+/* ---------- footer ---------- */
+.ft{background:var(--navy);color:rgba(255,255,255,.82);padding-block:clamp(54px,7vw,96px) 30px}
+.ft .in{max-width:1520px;margin:0 auto;padding-inline:clamp(18px,3vw,40px)}
+.ft .top{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr));
+  gap:clamp(26px,4vw,56px)}
+.ft img{height:28px;filter:brightness(0) invert(1);margin-bottom:16px}
+.ft .blurb{font-size:14.5px;font-weight:300;line-height:1.65;color:rgba(255,255,255,.6);max-width:32ch}
+/* was h4, which skipped a level under the page's h2 and read to a screen
+   reader as a missing section */
+.ft .fh{margin:0 0 16px;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,0.52)}
+.ft nav{display:flex;flex-direction:column;gap:10px}
+.ft nav a{font-size:14.5px;font-weight:300;color:rgba(255,255,255,.82);transition:.16s}
+.ft nav a:hover{color:var(--line)}
+/* address, email and phone as three marked rows: the icon states which is which
+   so none of them needs a label, and the hanging indent keeps the wrapped lines
+   of the address aligned under its own first line rather than under the pin. */
+.ft .cx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.ft .cx li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:11px;align-items:start;
+  font-size:14.5px;font-weight:300;line-height:1.55;color:rgba(255,255,255,.72)}
+.ft .cx .ci{width:16px;height:16px;margin-top:2px;color:rgba(255,255,255,.5)}
+.ft .cx a{color:rgba(255,255,255,.82);border-bottom:1px solid transparent;justify-self:start;
+  transition:color .16s,border-color .16s}
+.ft .cx a:hover{color:var(--line);border-bottom-color:var(--line)}
+.ft .bot{margin-top:clamp(40px,5vw,66px);padding-top:22px;border-top:1px solid rgba(255,255,255,.18);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,0.52)}
+.ft .bot nav{flex-direction:row;gap:22px}
+.ft .bot a{font-size:13px;color:rgba(255,255,255,0.52)}
+@media(max-width:900px){.ft .top{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.ft .top{grid-template-columns:1fr}}
+
+.scale{position:fixed;right:14px;bottom:14px;z-index:20;display:flex;align-items:center;gap:6px;
+  background:rgba(12,22,46,.92);backdrop-filter:blur(8px);border-radius:30px;padding:6px 8px 6px 16px}
+.scale span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,0.52)}
+.scale button{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.7);padding:7px 13px;border-radius:24px}
+.scale button[aria-pressed="true"]{background:#fff;color:#002B64}
+.note{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:9;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,0.52)}
+
+
+
+/* =====================================================================
+   BRANDS: an experiment in the Apple homepage grammar.
+   One panel per brand. Name, one line, two actions, one image. Nothing else.
+   Alternating black and #F1F1F1, everything centred. Scoped to .ap.
+   ===================================================================== */
+.ap{--ink:#002B64;--grey:#F1F1F1;--blue:#00A3E0}
+.ap .ph{background:#fff}
+
+/* Apple put a sticky sub-nav on product pages so later items are one click away,
+   not five screens down. Same job here. */
+/* /brands. The estate comes first: all six brands are on the page at every
+   moment. The chooser below only dims, it never removes, because the one thing
+   this page exists to do is show the group. */
+/* the reveal system sets will-change:transform, which makes every revealed node a
+   stacking context, so the menu needs its own context above the grid below it */
+.bfind{background:#fff;padding:clamp(24px,2.8vw,40px) 0 0;position:relative;z-index:5}
+.bfind .in{max-width:1520px;margin:0 auto;padding-inline:clamp(18px,3vw,40px)}
+.bfind .say{margin:0;font-size:clamp(20px,2.2vw,30px);font-weight:300;letter-spacing:-.03em;
+  line-height:1.36;color:#002B64}
+/* the reveal system puts will-change:transform on both of these, so each is its
+   own stacking context and the menu's z-index cannot escape .say. Without an
+   explicit order the later sibling wins and the tally paints over the menu. */
+.bfind .say{position:relative;z-index:3}
+.bfind .tally{position:relative;z-index:1}
+/* the two variable words are the control. no toolbar, no grey panel. */
+.pick{position:relative;display:inline-block;font-weight:600;color:#007FAF;cursor:pointer;
+  border-bottom:2px solid rgba(0,163,224,.34);white-space:nowrap}
+.pick:focus-visible{outline:2px solid #007FAF;outline-offset:3px;border-radius:3px}
+.pick:after{content:"";display:inline-block;width:.3em;height:.3em;margin-left:.34em;
+  border-right:2.5px solid #007FAF;border-bottom:2.5px solid #007FAF;
+  transform:translateY(-.18em) rotate(45deg);transition:transform .3s}
+.pick.open:after{transform:translateY(.04em) rotate(225deg)}
+.pmenu{position:absolute;z-index:40;top:calc(100% + 12px);left:0;background:#fff;border-radius:20px;
+  box-shadow:0 20px 60px rgba(0,27,64,.2);padding:10px;min-width:236px;
+  max-height:min(52vh,360px);overflow:auto;
+
+  opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top left;
+  transition:opacity .26s,transform .3s cubic-bezier(.22,1,.36,1),visibility .26s}
+.pick.open .pmenu{opacity:1;visibility:visible;transform:none}
+.pmenu::-webkit-scrollbar{width:9px}
+.pmenu::-webkit-scrollbar-thumb{background:rgba(0,43,100,.32);border-radius:99px;
+  border:3px solid #fff;background-clip:padding-box}
+/* The platform scrollbar is an overlay here: it reserves no width and paints
+   nothing until you drag, so eight of thirteen cities looked like all of them.
+   The script adds .more while rows remain below the fold. Sticky keeps the fade
+   pinned to the foot of the scroller instead of riding down with the content. */
+.pmenu.more::after{content:"";display:block;position:sticky;bottom:-10px;height:52px;
+  margin:-52px -10px -10px;border-radius:0 0 20px 20px;pointer-events:none;
+  background:linear-gradient(rgba(255,255,255,0),#FFFFFF 78%)}
+.pmenu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;
+  background:none;border:0;cursor:pointer;font:inherit;font-size:15px;font-weight:400;
+  letter-spacing:0;color:#002B64;padding:11px 14px;border-radius:12px;text-align:left;
+  white-space:nowrap;transition:background .2s}
+.pmenu button:hover{background:#F1F1F1}
+.pmenu button.on{background:rgba(0,163,224,.13);font-weight:600}
+.pmenu button em{font-style:normal;font-size:12.5px;font-weight:400;color:#4D4D4D;
+  font-variant-numeric:tabular-nums}
+.pmenu button.zero{opacity:.45}
+/* on a phone a menu anchored to a word runs off the screen even while hidden, so
+   it drops below the whole control and takes the container's width instead */
+@media(max-width:700px){
+  .bfind .in{position:relative}
+  .pick{position:static}
+  .pmenu{left:clamp(18px,3vw,40px);right:clamp(18px,3vw,40px);top:100%;
+    min-width:0;margin-top:10px;transform-origin:top center}
+}
+.bfind .tally{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin:clamp(16px,1.8vw,24px) 0 0;font-size:15px;font-weight:300;color:#4D4D4D}
+.bfind .tally b{font-weight:600;color:#002B64;font-variant-numeric:tabular-nums}
+.bfind .reset{background:none;border:1px solid rgba(0,43,100,.24);border-radius:999px;
+  padding:7px 16px;font:inherit;font-size:13px;font-weight:500;letter-spacing:0;color:#002B64;
+  cursor:pointer;transition:background .2s,border-color .2s}
+.bfind .reset:hover{background:#F1F1F1;border-color:rgba(0,43,100,.4)}
+.bfind .reset[hidden]{display:none}
+
+.bgrid-wrap{background:#fff;padding:clamp(24px,2.8vw,40px) 0 clamp(40px,4.6vw,72px)}
+.bgrid-wrap .in{max-width:1520px;margin:0 auto;padding-inline:clamp(18px,3vw,40px)}
+
+/* A wall of marks, not a row of boxes. The lockups have wildly different
+   proportions, so the equalising is done on the MARK, drawn to the same optical
+   area rather than the same width, and the tile holding it stays the same for
+   every brand. Unequal tiles were tried and dropped: they only read as
+   composition if they tile exactly and the size carries meaning, and they did
+   neither. The widest tile held the brand with the fewest campuses. */
+.bwall{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(13px,1.5vw,20px);
+  /* rows size to their own content otherwise, so row two sat 3px taller */
+  grid-auto-rows:1fr}
+.bmark{position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;
+  min-height:286px;padding:clamp(22px,2.3vw,34px);
+  background:linear-gradient(165deg,#F7F9FB 0%,#F1F1F1 100%);
+  border-radius:26px;text-decoration:none;color:#002B64;
+  transition:background .4s,transform .45s cubic-bezier(.22,1,.36,1),
+    box-shadow .45s,opacity .4s,filter .4s}
+.bmark:hover{transform:translateY(-4px);background:rgba(0,163,224,.1);
+  box-shadow:0 18px 46px rgba(0,27,64,.1)}
+/* a light blue rule draws in under the tile on hover */
+.bmark:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#00A3E0;
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.bmark:hover:after{transform:scaleX(1)}
+.bmark .mk{flex:1;display:flex;align-items:center;justify-content:flex-start;
+  padding-bottom:clamp(20px,2.2vw,32px);transform-origin:left center;
+  transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.bmark:hover .mk{transform:scale(1.05)}
+/* height is set per mark from its own aspect ratio, so all six carry equal weight */
+.bmark .mk img{display:block;width:auto;max-width:100%;object-fit:contain}
+.bmark .bot{display:flex;align-items:flex-end;justify-content:space-between;
+  gap:clamp(14px,1.6vw,26px)}
+.bmark .nm{display:block;font-size:clamp(15.5px,1.28vw,19px);font-weight:600;letter-spacing:-.02em;
+  line-height:1.24;transition:color .18s}
+.bmark:hover .nm{color:#002B64}
+.bmark .mt{display:flex;gap:6px;flex-wrap:wrap;padding-top:11px}
+.bmark .mt i{font-style:normal;font-size:11px;font-weight:600;line-height:1;padding:6px 11px;
+  border-radius:999px;background:#FFFFFF;color:#002B64}
+.bmark .no{flex:none;text-align:right}
+.bmark .no b{display:block;font-size:clamp(30px,3vw,46px);font-weight:300;letter-spacing:-.05em;
+  line-height:.86;font-variant-numeric:tabular-nums}
+.bmark .no em{display:block;font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:#4D4D4D;padding-top:9px;white-space:nowrap}
+.bmark .mt i.opn{background:#002B64;color:#FFFFFF;letter-spacing:.06em;text-transform:uppercase}
+/* the one that has not opened yet sits apart, across the foot of the wall */
+.bmark.wide{flex-direction:row;align-items:center;gap:clamp(24px,4vw,70px)}
+.bmark.wide .mk{flex:none;padding-bottom:0}
+.bmark.wide .bot{flex:1;align-items:center}
+/* narrowed: a brand recedes, it never leaves the page */
+.bmark.dim{opacity:.34;filter:saturate(.1)}
+.bmark.dim:hover{opacity:.7;transform:none;box-shadow:none;
+  background:linear-gradient(165deg,#F7F9FB 0%,#F1F1F1 100%)}
+.bmark.dim:hover:after{transform:scaleX(0)}
+/* a brand left alone at the end takes the row rather than sitting in a hole */
+.bmark:last-child:nth-child(3n+1){grid-column:1/-1}
+/* the tile arrives first, the mark settles into it */
+.mo .bmark .mk img{opacity:0;transition:opacity .8s ease .2s}
+.mo .bmark.rvin .mk img{opacity:1}
+@media(max-width:900px){
+  .bwall{grid-template-columns:repeat(2,1fr)}
+  .bmark{grid-column:auto;min-height:230px}
+  .bmark.wide{grid-column:1/-1}
+  /* a tile left alone at the end of an odd set takes the row rather than
+     leaving a hole beside it */
+  .bmark:last-child:nth-child(odd),
+  .bmark:nth-child(odd):nth-last-child(2):has(+ .bmark.wide){grid-column:1/-1}
+}
+@media(max-width:620px){
+  .bmark,.bmark.wide{grid-column:1/-1;min-height:200px;flex-direction:column}
+  .bmark.wide .mk{padding-bottom:clamp(20px,2.2vw,32px)}
+  .bmark.wide .bot{align-items:flex-end}
+}
+
+/* the brand page answers which, the map answers where. one link between them. */
+.bmore{margin:clamp(26px,3vw,40px) 0 0;font-size:15px;font-weight:300;color:#4D4D4D}
+.bmore a{color:#002B64;font-weight:500;text-decoration:none;
+  border-bottom:1px solid rgba(0,43,100,.3);transition:border-color .2s}
+.bmore a:hover{border-bottom-color:#00A3E0}
+
+/* Compare the six. Bounded set, so a table is the right shape here. */
+/* the page had no dark moment at all. two shades of the brand dark blue, with the
+   table floating on it as a white card. */
+.cmp-wrap{background:linear-gradient(170deg,#003A85 0%,#002B64 48%,#001B40 100%);
+  padding:clamp(56px,6.4vw,100px) 22px clamp(64px,7vw,108px)}
+.cmp-h{text-align:center;margin:0 0 clamp(26px,3vw,42px);font-size:clamp(26px,3.2vw,44px);
+  font-weight:600;letter-spacing:-.035em;color:#fff}
+.cmp{max-width:1180px;margin:0 auto;background:#fff;border-radius:24px;overflow:hidden;
+  box-shadow:0 32px 70px rgba(0,16,45,.34)}
+.cmp .r{display:grid;grid-template-columns:1.5fr 1.25fr 1.6fr .8fr;gap:clamp(12px,2vw,28px);
+  align-items:center;padding:clamp(16px,1.7vw,22px) clamp(18px,2.2vw,30px);
+  border-top:1px solid rgba(0,0,0,.07);color:var(--ink);text-decoration:none;transition:background .18s}
+.cmp .r:first-child{border-top:0}
+.cmp a.r:hover{background:rgba(0,163,224,.06)}
+.cmp .ch{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#4D4D4D}
+.cmp .nm{font-size:clamp(15px,1.35vw,19px);font-weight:600;letter-spacing:-.02em}
+.cmp .ci{font-size:clamp(13px,1.15vw,16px);color:#4D4D4D;letter-spacing:-.01em}
+
+/* the curricula are a set, so they read better as chips than as one run of text */
+.cmp .cu{display:flex;flex-wrap:wrap;gap:6px}
+.cmp .cu i{font-style:normal;font-size:11.5px;font-weight:500;line-height:1;white-space:nowrap;
+  padding:6px 10px;border-radius:999px;background:rgba(0,163,224,.13);color:var(--ink)}
+
+/* campus count as pins, echoing the map, with the figure alongside */
+.cmp .no{display:flex;align-items:center;justify-content:flex-end;gap:11px;
+  font-size:clamp(13px,1.15vw,16px);color:var(--ink);white-space:nowrap}
+.cmp .no b{font-weight:600;font-variant-numeric:tabular-nums}
+.cmp .dots{display:inline-flex;gap:5px}
+.cmp .dots i{display:block;width:7px;height:7px;border-radius:999px;background:#00A3E0}
+.mo .cmp .dots i{transform:scale(0);transition:transform .36s cubic-bezier(.2,.8,.3,1)}
+.mo .cmp .r.rvin .dots i{transform:none}
+.mo .cmp .dots i:nth-child(2){transition-delay:70ms}
+.mo .cmp .dots i:nth-child(3){transition-delay:140ms}
+/* past six campuses the dots stop being countable, so the column becomes a bar */
+.cmp .bar{display:block;width:clamp(56px,8vw,110px);height:7px;border-radius:999px;
+  background:rgba(0,43,100,.06);overflow:hidden}
+.cmp .bar i{display:block;height:100%;width:var(--w,100%);border-radius:999px;background:#00A3E0;
+  transform-origin:left center}
+.mo .cmp .bar i{transform:scaleX(0);transition:transform .66s cubic-bezier(.2,.8,.3,1)}
+.mo .cmp .r.rvin .bar i{transform:none}
+.cmp .ch.no{display:block;text-align:right;font-size:11.5px;color:#4D4D4D}
+
+/* the whole row is a link, so say so on hover */
+.cmp a.r .nm{transition:transform .2s cubic-bezier(.2,.8,.3,1)}
+.cmp a.r .nm::after{content:"\203A";opacity:0;margin-left:9px;color:#00A3E0;
+  transition:opacity .2s,transform .2s;display:inline-block}
+.cmp a.r:hover .nm{transform:translateX(4px)}
+.cmp a.r:hover .nm::after{opacity:1;transform:translateX(3px)}
+@media(max-width:760px){
+  .cmp .r{grid-template-columns:1fr auto;gap:4px 14px;padding:16px 18px}
+  .cmp .r.head{display:none}
+  .cmp .nm{grid-column:1}
+  .cmp .no{grid-column:2;grid-row:1}
+  .cmp .cu,.cmp .ci{grid-column:1/-1;text-align:left}
+}
+.ap *{font-family:"Jost",system-ui,-apple-system,sans-serif}
+
+.ap-panel{position:relative;overflow:hidden;text-align:center;
+  padding:clamp(46px,5.4vw,74px) 22px 0;display:flex;flex-direction:column;align-items:center;
+  min-height:clamp(430px,52vw,580px)}
+.ap-panel.light{background:var(--grey);color:var(--ink)}
+.ap-panel.dark{background:#000;color:#F1F1F1}
+.ap-panel h2{margin:0;font-size:clamp(34px,5.2vw,74px);font-weight:700;letter-spacing:-.045em;line-height:1.03}
+.ap-panel .tag{margin:12px 0 0;font-size:clamp(17px,1.9vw,28px);font-weight:400;letter-spacing:-.016em;
+  color:#4D4D4D;line-height:1.3}
+.ap-panel.dark .tag{color:rgba(255,255,255,.62)}
+.ap-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding-top:clamp(20px,2.4vw,30px)}
+.ap-btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;
+  padding:12px 26px;font-size:16px;font-weight:400;letter-spacing:-.01em;transition:.2s}
+.ap-btn.fill{background:var(--blue);color:#fff}
+.ap-btn.fill:hover{background:#002B64}
+.ap-btn.out{border:1px solid var(--blue);color:var(--blue)}
+.ap-btn.out:hover{background:var(--blue);color:#fff}
+.ap-panel.dark .ap-btn.out{border-color:#00A3E0;color:#00A3E0}
+.ap-panel.dark .ap-btn.out:hover{background:#00A3E0;color:#000}
+.ap-shot{flex:1;width:100%;max-width:1180px;margin-top:clamp(26px,3.4vw,46px);
+  display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.ap-shot img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;
+  border-radius:18px 18px 0 0;transform:scale(1.001);transition:transform 1.4s cubic-bezier(.2,.8,.3,1)}
+.ap-panel:hover .ap-shot img{transform:scale(1.03)}
+
+/* the paired row Apple uses for secondary products */
+.ap-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--grey);padding:12px}
+.ap-pair .ap-panel{min-height:clamp(420px,46vw,560px);padding-top:clamp(42px,5vw,70px)}
+.ap-pair .ap-panel h2{font-size:clamp(28px,3.4vw,46px)}
+.ap-pair .ap-panel .tag{font-size:clamp(15px,1.4vw,20px)}
+@media(max-width:820px){.ap-pair{grid-template-columns:1fr}}
+
+
+/* ===================== schools: map is the page ===================== */
+.smap-wrap{background:#fff;color:var(--navy);padding-block:clamp(30px,4vw,56px) clamp(56px,7vw,110px)}
+.smap-wrap .in{max-width:1520px;margin:0 auto;padding-inline:clamp(18px,3vw,40px)}
+.sctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:clamp(26px,3.4vw,44px)}
+.sctl .srch{position:relative;flex:1 1 300px;max-width:400px}
+.sctl input{width:100%;font:inherit;font-size:16px;font-weight:300;color:var(--navy);background:#F1F1F1;
+  border-radius:999px;
+  border:1px solid transparent;padding:14px 16px 14px 44px}
+.sctl input:focus{outline:none;border-color:var(--line);background:#fff}
+.sctl .srch svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:17px;height:17px;
+  color:rgba(0,43,100,.72);pointer-events:none}
+.rchips{display:flex;gap:6px;flex-wrap:wrap}
+.rchip{font-size:13.5px;font-weight:500;padding:10px 19px;border-radius:999px;border:1px solid rgba(0,43,100,.12);
+  color:rgba(0,43,100,.7);transition:.16s;background:none;cursor:pointer}
+.rchip:hover{border-color:var(--navy);color:var(--navy)}
+.rchip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.prev-scale{display:flex;align-items:center;gap:4px;margin-left:auto;padding:4px;background:#F1F1F1;border-radius:999px}
+.prev-scale em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:rgba(0,43,100,.72);padding:0 8px}
+.prev-scale button{font-size:12.5px;font-weight:600;color:rgba(0,43,100,.72);padding:8px 15px;border-radius:999px;
+  background:none;border:0;cursor:pointer;transition:.16s}
+.prev-scale button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,43,100,.16)}
+@media(max-width:820px){.prev-scale{margin-left:0}}
+
+/* the map is the page, so it takes the width; the panel is a sidebar, not a column */
+.sgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  gap:clamp(26px,4vw,64px);align-items:start}
+@media(max-width:940px){.sgrid{grid-template-columns:1fr}}
+/* a fixed frame: zooming changes what is inside it, never its size on the page */
+.smap{position:relative;overflow:hidden;border-radius:20px;background:#F7F9FB;
+  height:clamp(460px,70vh,720px)}
+/* the zoomed view must stay inside its frame, or the magnified map paints over
+   the controls above it and swallows their clicks */
+.smap svg{width:100%;height:100%;display:block;overflow:hidden}
+.smap .land path{fill:#D9DDE8;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
+/* while the outline draws, the stroke has to be visible and the fill has to wait.
+   the fill snaps off and eases back on, so the line is never racing a fade. */
+.mo .smap.drawing .land path{fill-opacity:0;stroke:#4D4D4D;stroke-width:1.4;transition:none}
+.mo .smap .land path{transition:fill-opacity .6s ease}
+.clab{fill:rgba(0,43,100,.7);font-size:20px;font-weight:600;pointer-events:none}
+/* the count rides the label rather than the pin head: a number inside a ten unit
+   circle is unreadable, and beside the name it is where the eye already is. It
+   inherits the label's ink: tinting it put the old "+9" at 2.53:1 on the map
+   frame, which no large-text exemption covers at this rendered size. */
+.spin .clab .cn{font-weight:700}
+.spin.sel .clab{fill:var(--navy)}
+.spin{cursor:pointer}
+.spin circle.h{fill:var(--line);opacity:0;transition:opacity .22s}
+/* the pin grows and shrinks from its point, so the point stays on the city */
+.spin .mk{transition:transform .2s;transform-box:fill-box;transform-origin:bottom center}
+.spin .d{fill:var(--line);transition:fill .2s}
+.spin .k{fill:#FFFFFF;transition:fill .2s}
+/* drawn on every pin so the scale origin stays the tip, painted only where it
+   means something */
+.spin .ring{fill:none;stroke:none}
+.spin.more .ring{stroke:var(--line);stroke-width:2.5;stroke-dasharray:5.5 4.5;opacity:.68}
+.spin.more:hover .ring,.spin.more.sel .ring{stroke:var(--navy);opacity:.9}
+.spin.soon .d{fill:#FFFFFF;stroke:var(--line);stroke-width:3}
+.spin.soon .k{fill:var(--line)}
+.spin:hover circle.h,.spin.sel circle.h{opacity:.16}
+.spin:hover .d,.spin.sel .d{fill:var(--navy)}
+.spin:hover .k,.spin.sel .k{fill:#FFFFFF}
+.spin.sel .mk{transform:scale(1.18)}
+/* A third state, without inventing a third colour: open is a solid dot, a school
+   GEMS has named and dated is a ring, and one it has committed to but not yet
+   named is a smaller, thinner ring. Size carries the certainty. */
+/* A hollow pin and a slightly smaller hollow pin were too close to tell apart at
+   map size. A dashed outline is the drawing convention for something not built
+   yet, and it separates "opening in April" from "no name, no date" at a glance. */
+.spin.dev .d{fill:#FFFFFF;stroke:var(--line);stroke-width:3.5;stroke-dasharray:6 4.5}
+.spin.dev .k{display:none}
+.spin.dev .mk{transform:scale(.72)}
+.spin.dev.sel .mk{transform:scale(.86)}
+.spin.dev{opacity:.76}
+.spin.dev:hover,.spin.dev.sel{opacity:1}
+.spin.dim{opacity:.18;pointer-events:none}
+
+/* the panel previews a campus rather than indexing cities */
+.prevw{display:block;text-decoration:none;color:var(--navy)}
+.prevw .ph{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;
+  background:#F1F1F1;border-radius:16px}
+.prevw .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .8s cubic-bezier(.2,.8,.3,1)}
+.prevw:hover .ph img{transform:scale(1.04)}
+.prevw .tx{display:block;padding-top:14px}
+.prevw .nm{display:block;font-size:clamp(16px,1.4vw,20px);font-weight:600;letter-spacing:-.02em}
+.prevw .ct{display:block;font-size:14px;font-weight:300;color:rgba(0,43,100,.72);padding-top:4px}
+.prevw:hover .nm{color:#00A3E0}
+.prevw .nm .exi{width:11px;height:11px;flex:none;margin-left:7px;color:#007FAF}
+.prevw .ct.soon{color:#007FAF;font-weight:600}
+/* one campus in a three column grid left two thirds of the row empty, and at
+   two thirds the 4:3 card became a 1000px photo that swamped the page */
+.cgrid[data-n="1"] .prevw{grid-column:1/-1}
+.cgrid[data-n="1"] .prevw .ph{aspect-ratio:21/9}
+@media(max-width:700px){.cgrid[data-n="1"] .prevw .ph{aspect-ratio:4/3}}
+.stip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;font-size:12.5px;
+  font-weight:600;padding:7px 11px;white-space:nowrap;opacity:0;transform:translate(-50%,-165%);transition:opacity .15s}
+.stip.on{opacity:1}
+
+.spanel{position:sticky;top:96px;display:flex;flex-direction:column;gap:20px}
+.spanel .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#F1F1F1;border-radius:16px}
+/* height:100% on a static child of an aspect-ratio box does not resolve, so the
+   image fell back to its intrinsic height and left a grey band. Absolute, like
+   the hover preview, fills reliably. */
+.spanel .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.spanel .cty{font-size:clamp(26px,3.4vw,48px);font-weight:300;letter-spacing:-.035em;line-height:1.04}
+.spanel .cty b{font-weight:700}
+.spanel .meta{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(0,43,100,.72)}
+.spanel .cl{display:flex;flex-direction:column}
+/* the row carries two destinations: our campus page, and the campus's own site.
+   Anchors cannot nest, so the row is a flex wrapper holding both. */
+.spanel .clr{display:flex;align-items:baseline;gap:10px;
+  border-top:1px solid rgba(0,43,100,.12)}
+.spanel .clr:last-child{border-bottom:1px solid rgba(0,43,100,.12)}
+.spanel .cl .cin{flex:1;display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  padding:15px 0;font-size:17px;font-weight:400;transition:.16s}
+.spanel .cl .cin:hover{padding-left:8px;color:#00A3E0}
+/* #007FAF is the darkest brand blue that clears AA on white, at 4.51:1. Fading it
+   to 78% dropped 11px type to 3.17:1, so the colour carries the recession alone. */
+.spanel .cl .cex{flex:none;display:inline-flex;align-items:center;gap:6px;padding:15px 0 15px 4px;
+  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#007FAF;
+  text-decoration:none;white-space:nowrap}
+.spanel .cl .cex:hover{text-decoration:underline}
+.spanel .cl .cex .exi{width:11px;height:11px;flex:none}
+.spanel .cl em{font-style:normal;font-size:12.5px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;color:rgba(0,43,100,.72);white-space:nowrap}
+@media(max-width:560px){.spanel .cl .cex span{display:none}}
+.spanel .hint{font-size:14.5px;font-weight:300;color:#4D4D4D;line-height:1.6;
+  padding-top:clamp(14px,1.6vw,20px);border-top:1px solid rgba(0,43,100,.14)}
+/* an empty frame holds the readout's shape, so the panel never jumps as the
+   pointer crosses the map */
+/* the one campus that has not opened yet is the only status worth colouring */
+.spanel .cl em.soon,.row .end.soon,.row .sm.soon{color:#007FAF;font-weight:600}
+.prevw.idle{pointer-events:none}
+.prevw.idle .ph{background:#F7F9FB;border:1px dashed rgba(0,43,100,.14)}
+.prevw.idle .tx{opacity:0}
+
+/* a city with no school yet has no photograph, so the frame holds its place
+   rather than showing a broken one */
+.prevw.dev .ph{background:var(--line);opacity:.1}
+.spanel .cin.dev{color:rgba(0,43,100,.72)}
+.slist{padding-top:clamp(40px,5vw,72px)}
+.slist summary{cursor:pointer;list-style:none;font-size:13.5px;font-weight:600;letter-spacing:.06em;
+  color:rgba(0,43,100,.72);padding:14px 0;border-top:1px solid rgba(0,43,100,0.64)}
+.slist summary::-webkit-details-marker{display:none}
+.slist summary:hover{color:var(--navy)}
+.slist .cols{columns:3;column-gap:40px;padding:18px 0 4px}
+.slist .cols a{display:block;break-inside:avoid;padding:8px 0;font-size:15.5px;font-weight:300;color:rgba(0,43,100,.78)}
+.slist .cols a:hover{color:#00A3E0}
+@media(max-width:820px){.slist .cols{columns:1}}
+
+/* the crawlable campus index under the map, and the pages that used to end here */
+.sidx{margin:0;font-size:clamp(17px,1.7vw,23px);font-weight:600;letter-spacing:-.022em;
+  color:var(--navy)}
+.slist .sidxn{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin:0;
+  padding-top:14px;border-top:1px solid rgba(0,43,100,.12)}
+.slist .sidxn span{font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(0,43,100,.72)}
+.slist .sidxn a{font-size:15px;font-weight:300;color:rgba(0,43,100,.78)}
+.slist .sidxn a:hover{color:#00A3E0}
+
+/* a page that asks for something should still say where else a family can go */
+/* on /schools the block follows the campus index rather than its own section */
+.smap-wrap .wnext{padding-top:clamp(40px,5vw,72px)}
+/* the city and state a chosen campus implies, stated rather than asked for */
+.wform .fhint{display:block;padding-top:7px;font-size:13px;font-weight:400;
+  color:rgba(0,43,100,.66)}
+/* who reads the form and who answers it, said before the parent fills it in */
+.wl-who{margin:clamp(18px,2vw,26px) 0 0;font-size:14px;font-weight:300;line-height:1.6;
+  color:rgba(0,43,100,.74);border-top:1px solid rgba(0,43,100,.14);padding-top:16px}
+.wl-who b{font-weight:600;color:var(--navy)}
+/* what separates this brand from the one above it, under its name */
+.cmp .r .nm .ds{display:block;padding-top:5px;font-size:12.5px;font-weight:400;
+  font-style:normal;line-height:1.45;color:rgba(0,43,100,.66)}
+.cmp .r.head .ch{align-self:end}
+.wnext h2{margin:0;font-size:clamp(20px,2.3vw,30px);font-weight:300;letter-spacing:-.028em;
+  color:var(--navy)}
+.wnext h2 b{font-weight:700}
+.wnext .sub{margin:12px 0 0;max-width:52ch;font-size:15.5px;font-weight:300;line-height:1.6;
+  color:#4D4D4D}
+.wnext .lnks{display:flex;flex-wrap:wrap;gap:10px 14px;margin:clamp(18px,2vw,26px) 0 0}
+.wnext .lnks a{display:inline-flex;align-items:center;border:1px solid rgba(0,43,100,.24);
+  border-radius:999px;padding:11px 20px;font-size:14px;font-weight:500;color:var(--navy);
+  transition:background .18s,border-color .18s,color .18s}
+.wnext .lnks a:hover{background:var(--navy);border-color:var(--navy);color:#FFFFFF}
+/* one of these is the action, the rest are ways out */
+.wnext .lnks a.go{background:var(--navy);border-color:var(--navy);color:#FFFFFF;font-weight:600}
+.wnext .lnks a.go:hover{background:#001B40;border-color:#001B40}
+
+/* a group headline with no article behind it is a row, not a link */
+.nrow.flat{color:rgba(0,43,100,.78)}
+.nrow.flat:hover{padding-left:0;color:rgba(0,43,100,.78)}
+
+/* one news item, on its own address */
+.art .in{max-width:900px}
+.art .ah{margin:0;aspect-ratio:16/9;overflow:hidden;border-radius:18px;background:#F1F1F1;
+  position:relative}
+.art .ah img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art .alede{margin:clamp(24px,3vw,38px) 0 0;font-size:clamp(17px,1.7vw,22px);font-weight:300;
+  line-height:1.6;color:var(--navy)}
+.art .anote{margin:clamp(18px,2vw,26px) 0 0;font-size:13.5px;font-weight:300;line-height:1.6;
+  color:#4D4D4D}
+.art .amore{margin-top:clamp(34px,4.4vw,62px);padding-top:clamp(24px,2.8vw,36px);
+  border-top:1px solid rgba(0,43,100,.12)}
+.art .amore h2{margin:0 0 clamp(16px,1.8vw,24px);font-size:11.5px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:rgba(0,43,100,.72)}
+.art .acols{display:grid;gap:4px}
+.art .acols a{display:block;padding:14px 0;border-top:1px solid rgba(0,43,100,.12);
+  transition:padding-left .18s}
+.art .acols a:first-child{border-top:0}
+.art .acols a:hover{padding-left:8px}
+.art .acols .k{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:rgba(0,43,100,.72)}
+.art .acols .t{display:block;padding-top:5px;font-size:16px;font-weight:400;line-height:1.38;
+  letter-spacing:-.015em;color:var(--navy)}
+.art .acols a:hover .t{color:#00A3E0}
+.art .aback{display:flex;flex-wrap:wrap;gap:8px 18px;margin:clamp(24px,3vw,38px) 0 0;
+  padding-top:clamp(18px,2vw,26px);border-top:1px solid rgba(0,43,100,.12)}
+.art .aback a{font-size:14.5px;font-weight:500;color:#007FAF}
+.art .aback a:hover{color:var(--navy)}
+
+:root{--hdh:clamp(88px,8.8vh,108px)}
+/* 88px is 9.3% of a desktop viewport and 13.3% of a phone's. The bar cannot
+   charge the same rent on a screen a third the height. */
+@media(max-width:760px){:root{--hdh:68px}}
+
+/* ===================== app shell ===================== */
+/* the original .hd was itself the grid; this shell wraps it, so reset and re-declare */
+.hd{position:sticky;top:0;z-index:40;display:block;height:auto;padding-inline:0;
+  /* the scrim is taller than the bar, so the falloff is gradual and the type still
+     sits in the strong part of it. Tuned against the lightest pixel the hero puts
+     behind the bar, not by eye: see the measurement in check_contrast notes. */
+  background-image:linear-gradient(rgba(0,27,64,.82) 0%,rgba(0,27,64,0) 100%);
+  background-size:100% 190%;background-repeat:no-repeat;
+  transition:background .34s ease,box-shadow .32s ease,border-color .32s ease}
+/* an 86px navy slab cut across the top of the hero was the most dated thing on the
+   page. It floats until the photograph is behind you, then it lands. */
+.hd.stuck:not(.light){background:var(--navy)}
+/* a sticky header still occupies its 88px of flow, so "floating over the hero"
+   means pulling the hero up under it, not just going transparent. */
+/* any page that opens on a dark band pulls up under the sticky header, so the bar
+   floats over it instead of cutting a line across it */
+body.home #app,body.darktop #app{margin-top:calc(var(--hdh) * -1)}
+body.home .hero{height:100vh;min-height:600px}
+/* a white header on a white page needs something to separate it once the content
+   starts sliding underneath. nothing changed on scroll before. */
+.hd.stuck{box-shadow:0 10px 30px rgba(0,27,64,.26)}
+.hd.light.stuck{border-bottom-color:rgba(0,43,100,.14);
+  box-shadow:0 8px 26px rgba(0,27,64,.07)}
+.hd .hd-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  gap:clamp(12px,1.8vw,28px);height:var(--hdh);max-width:1520px;margin:0 auto;
+  padding-inline:clamp(18px,3vw,40px)}
+.hd .mark{justify-self:start}
+/* the mark was 104 by 43 in a 1440 bar, smaller than the waitlist pill beside it.
+   the brand is the one thing on the page that cannot be the smallest. */
+/* a blunt, extruded wordmark reads more expensive small with space around it than
+   large. 58px made the bar heavier, not better. */
+.hd .mark img{height:clamp(34px,3.5vw,50px);width:auto;filter:brightness(0) invert(1)}
+.hd.light .mark img{filter:none}
+.hd.light{background:#fff;border-bottom:1px solid rgba(0,43,100,.08)}
+.hd.light .burger{background:#F1F1F1}
+.hd.light .burger:hover{background:#E4E8EF}
+.hd.light .burger span{background:var(--navy)}
+.hd .right{justify-self:end;display:flex;align-items:center;gap:clamp(12px,1.5vw,22px)}
+
+/* the school finder. a group heading for fifty campuses has to answer "which one
+   is near me" from every page, at every scroll position. */
+/* two pills of the same size side by side read as a pair of equal buttons. The
+   waitlist is the only button in the bar; the finder is a text control. */
+.find{display:inline-flex;align-items:center;gap:8px;border:0;border-bottom:1px solid transparent;
+  background:transparent;padding:6px 0;font:inherit;font-size:14px;
+  font-weight:600;color:#fff;cursor:pointer;white-space:nowrap;
+  transition:border-color .18s,color .18s}
+.find svg{width:16px;height:16px;flex:none;color:#7FD3F5}
+.find .cv{width:10px;height:10px;opacity:.6;color:currentColor;transition:transform .2s}
+.find[aria-expanded="true"] .cv{transform:rotate(180deg)}
+.find:hover{border-bottom-color:rgba(255,255,255,.6)}
+.hd.light .find{color:var(--navy)}
+.hd.light .find svg{color:#007FAF}
+.hd.light .find:hover{border-bottom-color:rgba(0,43,100,.45)}
+.find:focus-visible{outline:2px solid #7FD3F5;outline-offset:4px;border-radius:3px}
+
+.cta{background:#fff;color:var(--navy);border-radius:999px;padding:13px 24px;font-size:13.5px;
+  font-weight:700;text-decoration:none;white-space:nowrap;transition:background .18s,color .18s}
+.cta:hover{background:#7FD3F5}
+.hd.light .cta{background:var(--navy);color:#fff}
+.hd.light .cta:hover{background:#007FAF}
+
+.findp{position:absolute;top:100%;left:0;right:0;pointer-events:none;z-index:3}
+.findp[hidden]{display:none}
+.findp .row{max-width:1520px;margin:0 auto;padding:10px clamp(18px,3vw,40px) 0;
+  display:flex;justify-content:flex-end}
+.findp .card{pointer-events:auto;width:min(700px,100%);background:#fff;border-radius:24px;
+  padding:clamp(20px,2.2vw,30px);
+  box-shadow:0 26px 70px rgba(8,14,30,.22),0 2px 8px rgba(8,14,30,.08)}
+.findp .k{display:block;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+  color:#4D4D4D;padding-bottom:14px}
+/* search first, rows are campuses, and the list scrolls inside a fixed card so the
+   field and the count never leave the screen as the estate grows */
+.fsrch{position:relative;display:block}
+.fsrch svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:17px;height:17px;
+  color:#4D4D4D;pointer-events:none}
+.fsrch input{width:100%;font:inherit;font-size:16px;font-weight:300;color:var(--navy);
+  background:#F1F1F1;border:1px solid transparent;border-radius:999px;padding:13px 16px 13px 44px}
+.fsrch input::placeholder{color:#4D4D4D}
+.fsrch input:focus{outline:none;background:#fff;border-color:#00A3E0}
+.frg{display:flex;flex-wrap:wrap;gap:6px;padding-top:12px}
+.frg button{font:inherit;font-size:12.5px;font-weight:600;color:#4D4D4D;background:none;
+  border:1px solid rgba(0,43,100,.18);border-radius:999px;padding:7px 14px;cursor:pointer;
+  transition:background .16s,color .16s,border-color .16s}
+.frg button:hover{border-color:var(--navy);color:var(--navy)}
+.frg button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+/* Rows that are each their own grid size their own columns, so the board sat at a
+   different x on every line. A fixed last track makes one column down the list. The
+   rows also carried a negative inline margin, which made them 20px wider than the
+   box they scroll in and put a horizontal scrollbar under the panel. */
+.flist{margin-top:14px;max-height:min(44vh,330px);overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain}
+.fgh{position:sticky;top:0;z-index:1;background:#fff;font-size:10.5px;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;color:#4D4D4D;padding:12px 10px 7px}
+.fgh:first-child{padding-top:2px}
+.frow{display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr) clamp(104px,11vw,150px);
+  gap:4px 14px;align-items:baseline;padding:11px 10px;border-radius:12px;
+  text-decoration:none;transition:background .16s}
+.frow:hover,.frow:focus-visible{background:#F1F1F1}
+.frow .fn{font-size:14.5px;font-weight:600;color:var(--navy);letter-spacing:-.012em}
+.frow .fc{font-size:13.5px;font-weight:300;color:#4D4D4D}
+.frow .fb{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:#4D4D4D;text-align:right;line-height:1.45}
+.frow.soon .fb{color:#007FAF}
+.fnone{margin:18px 0;font-size:14px;font-weight:300;color:#4D4D4D}
+.ffoot{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin-top:12px;padding-top:13px;border-top:1px solid rgba(0,43,100,.12)}
+.ffoot #fcount{font-size:12.5px;font-weight:600;color:#4D4D4D;font-variant-numeric:tabular-nums}
+@media(max-width:620px){
+  .frow{grid-template-columns:minmax(0,1fr) clamp(96px,30vw,132px);gap:3px 12px}
+  .frow .fn{grid-column:1}.frow .fb{grid-column:2;grid-row:1}.frow .fc{grid-column:1/-1}
+  .flist{max-height:48vh}
+}
+.findp .all{display:inline-block;font-size:14px;font-weight:700;color:#007FAF;
+  text-decoration:none}
+.findp .all:hover{text-decoration:underline}
+
+.nav{display:none}
+@media(max-width:999px){
+  .hd .hd-in{grid-template-columns:auto 1fr}
+  .hd .right{grid-column:2}
+  /* icon only, so it has to carry the same affordance as the burger beside it
+     rather than float as a bare glyph */
+  .find span{display:none}
+  .find .cv{display:none}
+  /* the finder and the menu were the same filled circle twice over. The finder is
+     the secondary of the two, so it keeps the ring and loses the fill. */
+  .find{width:44px;height:44px;padding:0;gap:0;border-radius:50%;justify-content:center;
+    background:transparent;border:1.5px solid rgba(255,255,255,.4);border-bottom-width:1.5px}
+  .find:hover{background:rgba(255,255,255,.12)}
+  .hd.light .find{background:transparent;border-color:rgba(0,43,100,.24)}
+  .hd.light .find:hover{background:#F1F1F1}
+  .find svg{width:20px;height:20px}
+  .cta{display:none}
+  .findp .row{justify-content:stretch;padding-inline:14px}
+  .findp .card{width:100%}
+  .fg{grid-template-columns:1fr;gap:6px}
+  .fg .rg{padding-top:0}
+}
+/* the header drops its button under 1000px, so the action lives at the bottom of
+   the screen where a thumb is, on every page except the one it leads to */
+.mcta{position:fixed;left:0;right:0;bottom:0;z-index:38;pointer-events:none;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(rgba(0,27,64,0),rgba(0,27,64,.1) 40%,rgba(0,27,64,.22))}
+.mcta a{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:9px;
+  background:var(--navy);color:#fff;border-radius:999px;padding:16px 24px;
+  font-size:15px;font-weight:700;letter-spacing:.01em;
+  box-shadow:0 10px 30px rgba(0,16,45,.3)}
+.mcta a:hover{background:#007FAF}
+.mcta a svg{width:13px;height:13px;flex:none}
+.mcta[hidden]{display:none}
+body.has-mcta #foot{padding-bottom:84px}
+body.has-mcta .hero .under{bottom:calc(clamp(26px,5vh,54px) + 74px)}
+@media(min-width:1000px){.mcta{display:none}}
+
+@media(min-width:1000px){
+  .burger{display:none}
+  .mob{display:none!important}
+  .nav{display:flex;gap:2px;align-items:center;flex-wrap:nowrap}
+  .nav a{font-size:14px;font-weight:500;color:rgba(255,255,255,.8);padding:9px 13px;transition:.16s}
+  .nav a:hover,.nav a.on{color:#fff}
+  .hd.light .nav a{color:rgba(0,43,100,.72)}
+  .hd.light .nav a:hover,.hd.light .nav a.on{color:var(--navy)}
+  /* grouped nav item, mirroring the About Us menu on gemseducationindia.com */
+  .nvi{position:relative;display:flex;align-items:center}
+  .nvi > a{display:inline-flex;align-items:center;gap:5px}
+  .nvi > a svg{width:9px;height:9px;opacity:.6;transition:transform .2s}
+  .nvi:hover > a svg,.nvi:focus-within > a svg{transform:rotate(180deg)}
+  .dd{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:13px;
+    opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
+  .nvi:hover .dd,.nvi:focus-within .dd{opacity:1;visibility:visible}
+  .dd .pnl{display:block;background:#fff;border-radius:18px;padding:9px;min-width:252px;
+    box-shadow:0 20px 54px rgba(8,14,30,.2),0 2px 6px rgba(8,14,30,.06)}
+  .hd .nav .dd a,.hd.light .nav .dd a{display:block;font-size:14.5px;font-weight:500;
+    color:rgba(0,43,100,.82);padding:11px 14px;border-radius:12px;white-space:nowrap}
+  .hd .nav .dd a:hover,.hd.light .nav .dd a:hover,
+  .hd .nav .dd a.on,.hd.light .nav .dd a.on{background:rgba(0,43,100,.06);color:var(--navy)}
+}
+@media(min-width:1000px) and (max-width:1240px){
+  .nav a{padding:9px 9px;font-size:13.2px}
+  .cta{padding:12px 18px;font-size:13px}
+}
+.mob .sub-a{padding-left:20px;font-size:15.5px;color:rgba(255,255,255,.72)}
+.mob .mgrp{display:block;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.52);padding:18px 4px 8px}
+/* The sheet sized itself to its links, so it stopped short of the bottom of the
+   screen and left a band of the hero showing under it, which read as half drawn.
+   It is now a full height panel that scrolls its own contents. */
+.mob{position:fixed;top:var(--hdh);left:0;right:0;bottom:0;background:var(--navy);
+  padding:14px 18px calc(22px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;
+  border-top:1px solid rgba(255,255,255,.4);z-index:39}
+.mob[hidden]{display:none}
+.mob a{font-size:17px;font-weight:400;color:#fff;padding:14px 4px;
+  border-bottom:1px solid rgba(255,255,255,.18)}
+.mob a:last-child{border-bottom:0}
+/* the one thing the sheet is for is not another row in the list */
+.mob a.mact{margin:2px 0 14px;padding:15px 22px;border-bottom:0;border-radius:999px;
+  background:#fff;color:var(--navy);font-size:15px;font-weight:700;text-align:center;
+  letter-spacing:.01em}
+.mob a.mact:hover{background:#7FD3F5}
+body.menu-open{overflow:hidden}
+
+/* page header used by every inner page */
+#app{background:#fff}
+.ph{background:#fff;color:var(--navy);padding-block:clamp(28px,3.2vw,50px) clamp(6px,1vw,16px)}
+.ph .in{max-width:1520px;margin:0 auto;padding-inline:clamp(18px,3vw,40px)}
+.crumb{display:flex;gap:9px;flex-wrap:wrap;font-size:13px;color:rgba(0,43,100,.72);
+  padding-bottom:clamp(14px,1.6vw,22px)}
+.crumb a:hover{color:var(--navy)}
+.ph h1{margin:0;font-size:clamp(32px,4.6vw,68px);font-weight:300;letter-spacing:-.042em;
+  line-height:1.02;max-width:18ch}
+.ph h1 b{font-weight:800}
+.ph .sub{font-size:clamp(16px,1.35vw,20px);font-weight:300;color:rgba(0,43,100,.72);
+  max-width:56ch;padding-top:clamp(14px,1.6vw,22px);line-height:1.5}
+/* the page head and the first block share a ground now, so they share the gap too */
+.ph + .blk{padding-top:clamp(26px,3vw,44px)}
+/* two blocks on the same ground read as one run, so they do not need two full gaps */
+.blk:not(.alt) + .blk:not(.alt){padding-top:clamp(18px,2.2vw,36px)}
+.blk.alt + .blk.alt{padding-top:clamp(18px,2.2vw,36px)}
+/* the head is centred: two columns left the supporting line floating away from
+   short headlines, and left alignment alone left the right half of the page empty. */
+.ph .in{max-width:1060px;text-align:center}
+.ph .crumb{justify-content:center}
+.ph h1{max-width:20ch;margin-inline:auto}
+.ph .sub{max-width:52ch;margin-inline:auto}
+/* a brand's own mark above its name, at the optical area the brands wall uses */
+.ph .bmk{display:flex;justify-content:center;padding-bottom:clamp(16px,2vw,28px)}
+.ph .bmk img{display:block;width:auto}
+/* a heading in its own column, body in the other, so short pages still fill the width */
+@media(min-width:900px){
+  .blk.split .in{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
+    column-gap:clamp(36px,6vw,110px);align-items:start}
+  .blk.split .in > h2{grid-column:1}
+  .blk.split .in > :not(h2){grid-column:2}
+  .blk.split .prose{padding-top:0;max-width:64ch}
+  .blk.split .tbl{margin-top:0}
+  .blk.split .form{padding-top:0}
+}
+
+/* generic light content block */
+.blk{background:#fff;color:var(--navy);padding-block:clamp(52px,7vw,110px)}
+.blk.alt{background:#F1F1F1}
+.blk .in{max-width:1520px;margin:0 auto;padding-inline:clamp(18px,3vw,40px)}
+.blk .lede{font-size:clamp(15.5px,1.3vw,18.5px);font-weight:300;line-height:1.6;
+  color:rgba(0,43,100,.72);padding-top:clamp(12px,1.4vw,18px);max-width:58ch}
+.blk.mid .lede{margin-inline:auto}
+.blk h2{margin:0;font-size:clamp(23px,3vw,44px);font-weight:300;letter-spacing:-.025em;line-height:1.16}
+.blk h2 b{font-weight:700}
+.prose{max-width:62ch;padding-top:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:clamp(18px,1.8vw,24px)}
+.prose p{margin:0;font-size:clamp(16px,1.35vw,18.5px);font-weight:300;line-height:1.7;color:rgba(0,43,100,.78)}
+
+/* two column list rows, reused by schools / brands / news / people */
+.rows{padding-top:clamp(28px,3.6vw,48px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto;gap:clamp(14px,3vw,44px);
+  align-items:baseline;padding:clamp(18px,2.2vw,28px) 0;border-top:1px solid rgba(0,43,100,.12);transition:.18s}
+.row:last-child{border-bottom:1px solid rgba(0,43,100,.12)}
+.row:hover{padding-left:10px}
+.row .nm{display:block;font-size:clamp(17px,1.8vw,25px);font-weight:600;letter-spacing:-.022em}
+.row:hover .nm{color:#00A3E0}
+.row .sm{display:block;font-size:13px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:rgba(0,43,100,.72);padding-top:6px}
+.row .mid{font-size:clamp(14px,1.3vw,17px);font-weight:300;color:rgba(0,43,100,.72);line-height:1.5}
+.row .end{font-size:13px;font-weight:600;color:rgba(0,43,100,.72);white-space:nowrap}
+@media(max-width:820px){.row{grid-template-columns:1fr;gap:6px}}
+
+/* cards used for people and articles */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,36px);padding-top:clamp(28px,3.6vw,48px)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.2vw,30px);padding-top:clamp(28px,3.6vw,48px)}
+@media(max-width:1000px){.grid3,.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid3,.grid4{grid-template-columns:1fr}}
+.card .im{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;background:#D9DDE8;border-radius:22px}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.3,1)}
+.card:hover .im img{transform:scale(1.045)}
+.card .k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(0,43,100,.72);padding-top:16px}
+.card .t{display:block;font-size:clamp(16px,1.4vw,20px);font-weight:600;letter-spacing:-.018em;padding-top:8px;line-height:1.25}
+.card:hover .t{color:#00A3E0}
+.card .d{display:block;font-size:14.5px;font-weight:300;line-height:1.55;color:rgba(0,43,100,.68);padding-top:8px}
+
+/* Newsroom: a lead story, a card grid, then a dated index that scales past the photography */
+.nfil{display:flex;gap:8px;flex-wrap:wrap;padding-top:clamp(24px,2.8vw,38px)}
+.blk .in > .nfil:first-child{padding-top:0}
+.nfil button{border:0;cursor:pointer;font:inherit;border-radius:999px;padding:9px 19px;
+  font-size:14px;font-weight:500;letter-spacing:-.01em;background:rgba(0,43,100,.06);
+  color:rgba(0,43,100,.68);transition:background .18s,color .18s}
+.nfil button:hover{background:rgba(0,43,100,.06)}
+.nfil button.on{background:var(--navy);color:#fff}
+
+.nlead{display:block;padding-top:clamp(26px,3.2vw,44px);text-decoration:none;color:var(--navy)}
+.nlead .im{display:block;aspect-ratio:21/9;overflow:hidden;border-radius:26px;background:#D9DDE8}
+.nlead .im img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block;
+  transition:transform .9s cubic-bezier(.2,.8,.3,1)}
+.nlead:hover .im img{transform:scale(1.03)}
+.nlead .k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(0,43,100,.72);padding-top:clamp(20px,2.2vw,30px)}
+.nlead .t{display:block;font-size:clamp(23px,2.9vw,44px);font-weight:600;letter-spacing:-.035em;
+  line-height:1.13;padding-top:clamp(10px,1.2vw,16px);max-width:30ch}
+.nlead:hover .t{color:#00A3E0}
+
+.nlist{padding-top:clamp(22px,2.6vw,36px)}
+.nlist .mo{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(0,43,100,.72);padding:clamp(22px,2.4vw,32px) 0 4px}
+.nrow{display:grid;grid-template-columns:132px minmax(0,1fr);gap:clamp(14px,2vw,30px);
+  align-items:baseline;padding:clamp(15px,1.6vw,20px) 0;border-top:1px solid rgba(0,43,100,.12);
+  text-decoration:none;color:var(--navy);transition:padding .18s,color .18s}
+.nrow:hover{padding-left:8px;color:#00A3E0}
+.nrow .dt{font-size:13.5px;font-weight:300;color:rgba(0,43,100,.72);white-space:nowrap}
+.nrow .hl{font-size:clamp(15px,1.35vw,19px);font-weight:500;letter-spacing:-.018em;line-height:1.35}
+@media(max-width:620px){.nrow{grid-template-columns:1fr;gap:3px}.nrow .dt{font-size:12.5px}}
+
+/* facts / disclosure table */
+.tbl{width:100%;border-collapse:collapse;margin-top:clamp(24px,3vw,40px)}
+.tbl th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(0,43,100,.72);padding:0 0 14px;border-bottom:1px solid rgba(0,43,100,0.64)}
+.tbl td{padding:16px 0;border-bottom:1px solid rgba(0,43,100,.12);font-size:15.5px;font-weight:300;color:rgba(0,43,100,.8);vertical-align:top}
+.tbl td:first-child{font-weight:600;color:var(--navy);width:34%}
+
+/* centred statement blocks and big-numeral stats for inner pages */
+.blk.mid .in{max-width:1080px;text-align:center}
+.blk.mid .prose{max-width:64ch;margin-inline:auto;text-align:left}
+.blk.mid .acts{justify-content:center}
+/* an inset photograph reads as part of the page; a full-bleed slab reads as a banner */
+.pic{padding:clamp(24px,3vw,44px) clamp(18px,3vw,40px)}
+/* a grey section following the picture would otherwise clip its bottom corners */
+.pic + .blk{padding-top:clamp(36px,4.4vw,70px)}
+.pic img{display:block;width:100%;max-width:1520px;margin:0 auto;aspect-ratio:21/9;
+  object-fit:cover;object-position:50% 34%;border-radius:26px;background:#D9DDE8}
+@media(max-width:700px){.pic img{aspect-ratio:4/3;border-radius:20px}}
+/* section heading without the eyebrow-plus-stacked-headline template */
+.blk h2.h-s{margin:0 auto;font-size:clamp(24px,2.9vw,42px);font-weight:600;letter-spacing:-.035em;
+  line-height:1.1;padding-top:0;max-width:24ch;text-wrap:balance}
+
+/* Scroll reveal. Added by script only, so nothing is hidden if JS never runs. */
+/* The entrance holds each unit at opacity 0 until an observer reaches it. That
+   is a nice arrival with JavaScript and an empty white page without it, which
+   is what a social scraper and a text crawler get. Gated on the .js class the
+   shell sets before paint, so the prerendered HTML reads on its own. */
+.js .rv{opacity:0;transform:translateY(20px);will-change:opacity,transform;
+  transition:opacity .72s cubic-bezier(.22,.7,.28,1),transform .72s cubic-bezier(.22,.7,.28,1)}
+.js .rv.rvin{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+
+/* Cards deal in from the right as the rail arrives, and each photograph settles
+   out of a slight zoom. Both are gated on .mo, which only the script sets, so a
+   page without JS is simply static rather than stuck mid-animation. */
+.mo .br-wrap .br-card{opacity:0;transform:translateY(18px);
+  transition:opacity .62s cubic-bezier(.22,.7,.28,1),transform .62s cubic-bezier(.22,.7,.28,1)}
+.mo .br-wrap.rvin .br-card{opacity:1;transform:none}
+.mo .br-wrap.rvin .br-card:hover{transform:translateY(-4px)}
+.mo .br-wrap .br-card:nth-child(2){transition-delay:60ms}
+.mo .br-wrap .br-card:nth-child(3){transition-delay:160ms}
+.mo .br-wrap .br-card:nth-child(4){transition-delay:240ms}
+.mo .br-wrap .br-card:nth-child(5){transition-delay:320ms}
+.mo .br-wrap .br-card:nth-child(n+6){transition-delay:400ms}
+.mo .br-card .im,.mo .bento .t .im{transform:scale(1.07);
+  transition:transform 1.15s cubic-bezier(.2,.7,.3,1)}
+.mo .br-wrap.rvin .br-card .im,.mo .bento .t.rvin .im{transform:none}
+
+/* The schools map draws itself on arrival and its pins cascade south to north.
+   Repaints from a filter re-run the cascade; selecting a pin does not, since the
+   set of pins has not changed. */
+.mo .smap.anim .spin{opacity:0;animation:sPinIn .44s cubic-bezier(.22,.7,.28,1) forwards;
+  animation-delay:calc(var(--i,0) * 52ms)}
+.mo .smap.anim .spin .mk,.mo .smap.anim .spin .h{transform:scale(.35);
+  transform-origin:bottom center;transform-box:fill-box;
+  animation:sDotIn .44s cubic-bezier(.22,.7,.28,1) forwards;
+  animation-delay:calc(var(--i,0) * 52ms)}
+@keyframes sPinIn{to{opacity:1}}
+@keyframes sDotIn{to{transform:none}}
+.blk h2.stmt{margin:0 auto;font-size:clamp(27px,3.7vw,58px);font-weight:600;letter-spacing:-.04em;line-height:1.1;
+  max-width:22ch;margin-inline:auto;text-wrap:balance;color:var(--navy)}
+.stmt-by{font-size:clamp(15px,1.4vw,19px);font-weight:400;letter-spacing:-.015em;
+  color:rgba(0,43,100,.72);padding-top:clamp(14px,1.6vw,22px)}
+/* /leadership. GEMS publish every portrait, so the page is built on them.
+   The founder carries a dark band; the team is a wall of faces. */
+.exec{background:linear-gradient(170deg,#003A85 0%,#002B64 48%,#001B40 100%);color:#FFFFFF;
+  padding-block:clamp(44px,5.4vw,84px)}
+.exec .in{max-width:1520px;margin:0 auto;padding-inline:clamp(18px,3vw,40px);
+  display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);
+  gap:clamp(28px,4.4vw,80px);align-items:center}
+.exec .port{border-radius:26px;overflow:hidden;background:#001B40}
+.exec .port img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.exec .k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:#7FD3F5}
+.exec h2{margin:clamp(14px,1.6vw,22px) 0 0;font-size:clamp(32px,4.4vw,66px);font-weight:300;
+  letter-spacing:-.045em;line-height:1.02;color:#FFFFFF}
+.exec .role{margin:clamp(10px,1.1vw,16px) 0 0;font-size:clamp(14.5px,1.2vw,17px);font-weight:500;
+  letter-spacing:.01em;color:#7FD3F5}
+.exec .bio{margin:clamp(18px,2vw,28px) 0 0;font-size:clamp(15.5px,1.3vw,18px);font-weight:300;
+  line-height:1.66;color:rgba(255,255,255,.86);max-width:54ch}
+.exec .pull{margin:clamp(20px,2.2vw,30px) 0 0;padding-top:clamp(20px,2.2vw,30px);
+  border-top:1px solid rgba(255,255,255,.22);
+  font-size:clamp(17px,1.6vw,23px);font-weight:300;line-height:1.36;letter-spacing:-.025em;
+  color:#FFFFFF;max-width:36ch}
+.exec .more{display:inline-block;margin-top:clamp(20px,2.2vw,28px);font-size:14px;font-weight:600;
+  letter-spacing:.01em;color:#FFFFFF;text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:4px;transition:border-color .25s}
+.exec .more:hover{border-bottom-color:#7FD3F5}
+@media(max-width:900px){.exec .in{grid-template-columns:1fr;gap:clamp(24px,4vw,34px)}
+  .exec .port{max-width:420px}}
+
+/* Every portrait is cut off its studio backdrop, then scaled so all fifteen
+   share one interocular distance and one eye line. That is what makes a set of
+   photographs shot by different people on different days read as one set.
+   The head sits proud of its tile, which is the whole point of cutting them out. */
+.fwall{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(16px,1.9vw,30px);
+  padding-top:clamp(34px,4vw,58px)}
+.face{display:block}
+.face .pf{position:relative;display:block;margin-top:16.5%;aspect-ratio:1/1;
+  border-radius:24px;background:rgba(0,163,224,.12);
+  transition:background .5s cubic-bezier(.22,1,.36,1)}
+.face .pf img{position:absolute;left:50%;bottom:0;width:100%;height:auto;
+  border-radius:0 0 24px 24px;transform:translateX(-50%);
+  transition:transform .55s cubic-bezier(.22,1,.36,1)}
+/* a leader with no usable headshot yet. The same tinted tile with the initials
+   set in it, rather than a grey silhouette, which reads as a broken image. */
+.face .pf.np{display:flex;align-items:center;justify-content:center;
+  font-size:clamp(30px,3vw,46px);font-weight:600;letter-spacing:-.03em;
+  color:rgba(0,43,100,.7)}
+/* The skip link only exists for a keyboard, so it stays out of the layout until
+   it is focused rather than being hidden from everyone with display:none. */
+.skipl{position:absolute;left:-9999px;top:0;z-index:999;background:#002B64;color:#fff;
+  padding:12px 20px;border-radius:0 0 12px 0;font-size:15px;font-weight:500;text-decoration:none}
+.skipl:focus{left:0}
+#app:focus{outline:none}
+.face:hover .pf{background:rgba(0,163,224,.26)}
+.face:hover .pf img{transform:translateX(-50%) translateY(-7px)}
+.face .nm{display:block;font-size:clamp(14.5px,1.15vw,17px);font-weight:600;letter-spacing:-.018em;
+  line-height:1.24;padding-top:clamp(14px,1.4vw,19px);color:#002B64}
+.face .ti{display:block;font-size:12.5px;font-weight:300;line-height:1.46;color:#4D4D4D;
+  padding-top:5px}
+@media(max-width:1180px){.fwall{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:860px){.fwall{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.fwall{grid-template-columns:repeat(2,1fr)}}
+
+/* /about. The page is built on one idea: the world GEMS is actually in.
+   The statistics used to be a wall of six figures at the top; there is one
+   figure now, and the rest are in the sentence under the map where they read
+   as facts rather than as a scoreboard. */
+.globe{background:linear-gradient(170deg,#002B64 0%,#001B40 52%,#0A1226 100%);color:#FFFFFF;
+  padding-block:clamp(44px,5.4vw,86px);overflow:hidden}
+.globe .in{max-width:1520px;margin:0 auto;padding-inline:clamp(18px,3vw,40px)}
+.globe .gbig{margin:0;font-size:clamp(27px,3.6vw,56px);font-weight:300;
+  letter-spacing:-.042em;line-height:1.12;color:#FFFFFF}
+.globe .gbig b{font-weight:700;font-variant-numeric:tabular-nums}
+.globe .gsub{margin:clamp(12px,1.4vw,20px) 0 0;max-width:52ch;font-size:clamp(15px,1.3vw,19px);
+  font-weight:300;line-height:1.6;color:rgba(255,255,255,.7)}
+/* the band opens the page, so it has to clear the floating header */
+.globe.top{padding-block:calc(var(--hdh) + clamp(26px,3.4vw,54px)) clamp(44px,5.4vw,86px)}
+/* all five of GEMS' figures are on the opening screen: four here, countries in the line */
+.gfacts{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.4vw,40px);
+  padding-top:clamp(20px,2.4vw,34px);border-top:1px solid rgba(255,255,255,.22)}
+.gfacts .n{display:block;font-size:clamp(26px,3.2vw,52px);font-weight:800;letter-spacing:-.05em;
+  line-height:1;color:#7FD3F5;font-variant-numeric:tabular-nums}
+.gfacts .l{display:block;padding-top:8px;font-size:13px;font-weight:300;
+  color:rgba(255,255,255,.82)}
+@media(max-width:760px){.gfacts{grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,24px)}}
+.gmap{margin-block:clamp(20px,2.6vw,38px);width:100%;
+  height:clamp(400px,70vh,780px);overflow:hidden}
+.gmap .wsvg{display:block;width:100%;height:100%;
+  /* the frame has to cut the landmass somewhere; fading all four edges makes it
+     read as a vignette rather than a rectangle sliced through Siberia */
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%),
+    linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%),
+    linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);
+  mask-composite:intersect}
+@media(max-width:760px){.gmap{height:clamp(300px,52vh,420px)}}
+/* the twelve names as the map's legend rather than a paragraph: scannable, and
+   each one lights its country on the map above */
+.glegend{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(24px,3vw,42px)}
+.cpill{display:inline-flex;align-items:center;gap:9px;font:inherit;
+  font-size:clamp(13px,1.1vw,15.5px);font-weight:500;color:rgba(255,255,255,.92);
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+  border-radius:999px;padding:9px 16px;cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s}
+.cpill img{width:22px;height:16px;flex:none;border-radius:3px;object-fit:cover;
+  box-shadow:0 0 0 1px rgba(255,255,255,.25);transition:box-shadow .2s,transform .2s}
+.cpill:hover,.cpill.hot{background:#FFFFFF;color:var(--navy);border-color:#FFFFFF}
+.cpill:hover img,.cpill.hot img{box-shadow:0 0 0 1px rgba(0,43,100,.3);transform:scale(1.08)}
+.cpill:focus-visible{outline:2px solid #7FD3F5;outline-offset:3px}
+.globe .co.hot{fill:#7FD3F5}
+.globe .nd.hot .pt{fill:#7FD3F5;stroke:#FFFFFF}
+.globe .gind{margin:clamp(22px,2.6vw,36px) 0 0;max-width:62ch;
+  font-size:clamp(15px,1.3vw,18px);font-weight:300;line-height:1.6;
+  color:rgba(255,255,255,.86)}
+.globe .gind b{font-weight:700;font-variant-numeric:tabular-nums;color:#FFFFFF}
+
+/* the finished network is the resting state; .mo is the gate, so with motion off or
+   reduced the whole map is simply there */
+.globe .land{fill:#24477E;stroke:rgba(255,255,255,.08);stroke-width:1.6}
+.globe .co{fill:#00A3E0}
+.globe .arc{fill:none;stroke:url(#gag);stroke-width:4;stroke-linecap:round;
+  stroke-dasharray:1;stroke-dashoffset:0}
+.globe .nd .pt{fill:#FFFFFF;stroke:#00A3E0;stroke-width:3}
+.globe .nd .ring{fill:none;stroke:#7FD3F5;stroke-width:3}
+.globe .hub .core{fill:#FFFFFF;stroke:#00A3E0;stroke-width:4}
+.globe .hub .glow{fill:#7FD3F5;opacity:.34}
+.globe .hub text{fill:#FFFFFF;font-family:var(--f);font-size:34px;font-weight:700}
+
+/* it arrives in order: land, Dubai, then each arc reaching its country */
+.mo .globe .land{opacity:0;transition:opacity 1.1s ease}
+.mo .globe.on .land{opacity:1}
+.mo .globe .hub{opacity:0;transition:opacity .6s ease .35s}
+.mo .globe.on .hub{opacity:1}
+.mo .globe .arc{stroke-dashoffset:1;
+  transition:stroke-dashoffset 1s cubic-bezier(.3,.7,.3,1) calc(.55s + var(--i) * .14s)}
+.mo .globe.on .arc{stroke-dashoffset:0}
+.mo .globe .co{opacity:0;transition:opacity .7s ease calc(.75s + var(--i) * .14s)}
+.mo .globe.on .co{opacity:1}
+.mo .globe .nd{opacity:0;transition:opacity .5s ease calc(1.05s + var(--i) * .14s)}
+.mo .globe.on .nd{opacity:1}
+.mo .globe.on .nd .ring{animation:gpulse 2.8s ease-out infinite calc(var(--i) * .14s)}
+@keyframes gpulse{0%{r:12;opacity:.85}75%{r:58;opacity:0}100%{r:58;opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .mo .globe .land,.mo .globe .ind,.mo .globe .mk{opacity:1;transform:none;transition:none}}
+
+/* the prize: one number, set as money, and nothing competing with it */
+.prize{background:#F1F1F1;padding-block:clamp(52px,6.4vw,104px);text-align:center}
+.prize .in{max-width:1060px;margin:0 auto;padding-inline:clamp(18px,3vw,40px)}
+.prize .k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:#4D4D4D}
+.prize .amt{margin:clamp(14px,1.8vw,26px) 0 0;font-size:clamp(56px,10vw,150px);font-weight:200;
+  letter-spacing:-.06em;line-height:.88;color:#002B64;font-variant-numeric:tabular-nums}
+.prize .plede{margin:clamp(18px,2.2vw,32px) auto 0;max-width:24ch;
+  font-size:clamp(18px,1.9vw,27px);font-weight:300;letter-spacing:-.028em;line-height:1.34;
+  color:#002B64}
+.prize .pmeta{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,40px);
+  margin-top:clamp(30px,3.6vw,54px);padding-top:clamp(24px,2.8vw,38px);
+  border-top:1px solid rgba(0,43,100,.16);text-align:left}
+.prize .pmeta span{display:block;font-size:14px;font-weight:300;line-height:1.5;color:#4D4D4D}
+.prize .pmeta b{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:#002B64;padding-bottom:8px}
+.prize .acts{justify-content:center;margin-top:clamp(26px,3vw,40px)}
+@media(max-width:640px){.prize .pmeta{grid-template-columns:1fr;gap:18px}}
+
+/* ============ /life ============================================================
+   The one page on this site a parent reads with their child in mind, so it is
+   the one page built as a sequence rather than as a stack of sections. */
+
+/* The opening: a navy field carrying the type, and the photograph beside it at
+   full bleed. The type never sits on the picture, so neither has to compromise. */
+.lhero{position:relative;background:linear-gradient(170deg,#003A85 0%,#002B64 46%,#001B40 100%);
+  color:#FFFFFF;min-height:clamp(440px,74vh,700px);display:flex;align-items:center;
+  overflow:hidden}
+.lhero .in{max-width:1520px;margin:0 auto;width:100%;
+  padding:clamp(40px,5vw,72px) clamp(18px,3vw,40px);position:relative;z-index:2}
+.lhero .tx{max-width:min(46%,620px)}
+.lhero .shot{position:absolute;inset:0 0 0 auto;width:50%;overflow:hidden}
+.lhero .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:34% 26%}
+.lhero .shot:after{content:"";position:absolute;inset:0;width:34%;
+  background:linear-gradient(90deg,#002B64 0%,rgba(0,43,100,0) 100%)}
+.lhero .crumb{display:flex;gap:10px;align-items:center;font-size:12.5px;font-weight:400;
+  color:rgba(255,255,255,.76);padding-bottom:clamp(14px,1.8vw,24px)}
+.lhero .crumb a{color:rgba(255,255,255,.76);text-decoration:none}
+.lhero .crumb a:hover{color:#FFFFFF}
+.lhero h1{margin:0;font-size:clamp(38px,5.4vw,86px);font-weight:300;letter-spacing:-.05em;
+  line-height:.98;color:#FFFFFF}
+.lhero h1 b{font-weight:800}
+.lhero .sub{margin:clamp(16px,2vw,28px) 0 0;max-width:40ch;font-size:clamp(15.5px,1.3vw,19px);
+  font-weight:300;line-height:1.62;color:rgba(255,255,255,.88)}
+.lhero .cue{display:block;width:1px;height:44px;margin-top:clamp(26px,3vw,44px);
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0))}
+.mo .lhero .cue{animation:cued 2.4s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes cued{0%{transform:scaleY(.2);transform-origin:top;opacity:0}
+  40%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);transform-origin:bottom;opacity:0}}
+@media(prefers-reduced-motion:reduce){.mo .lhero .cue{animation:none}}
+@media(max-width:880px){
+  .lhero{flex-direction:column-reverse;align-items:stretch;min-height:0}
+  .lhero .tx{max-width:none}
+  .lhero .shot{position:relative;inset:auto;width:100%;height:clamp(260px,44vh,380px)}
+  .lhero .shot:after{inset:auto 0 0 0;width:auto;height:38%;
+    background:linear-gradient(0deg,#002B64 0%,rgba(0,43,100,0) 100%)}
+}
+
+/* the reel. without js it is a single still with the whole sentence lit. */
+.reel{position:relative;background:#001B40}
+.reel .rstage{position:relative;height:clamp(460px,72vh,720px);overflow:hidden}
+.reel .f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:50% 42%}
+.reel .rscrim{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,27,64,.16) 0%,rgba(0,27,64,.34) 42%,
+    rgba(0,27,64,.74) 70%,rgba(0,27,64,.94) 100%)}
+.reel .rin{position:absolute;inset:auto 0 0 0;z-index:2;max-width:1520px;margin:0 auto;
+  padding:0 clamp(18px,3vw,40px) clamp(34px,4.4vw,64px)}
+.reel .over{display:block;font-size:11.5px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:#7FD3F5}
+.reel .sent{margin:clamp(14px,1.8vw,24px) 0 0;max-width:24ch;
+  font-size:clamp(26px,4vw,64px);font-weight:300;letter-spacing:-.045em;line-height:1.12}
+.reel .sent .dim{color:rgba(255,255,255,.55);transition:color .6s ease}
+.reel .sent .clz{font-style:normal;font-weight:700;color:#FFFFFF}
+.reel .bars{display:flex;gap:8px;padding-top:clamp(22px,2.6vw,36px)}
+.reel .bars i{display:block;width:clamp(34px,4vw,62px);height:3px;border-radius:2px;
+  background:rgba(255,255,255,.28)}
+.reel .bars i.on{background:#00A3E0}
+
+/* live: the stage pins and the page scrolls through the four clauses */
+.reel.live{height:calc(var(--n,4) * 78vh + 22vh)}
+.reel.live .rstage{position:sticky;top:var(--hdh);height:calc(100vh - var(--hdh))}
+.reel.live .f{opacity:0;transform:scale(1.05);
+  transition:opacity 1s ease,transform 2.4s cubic-bezier(.22,1,.36,1)}
+.reel.live .f.on{opacity:1;transform:none}
+.reel.live .sent .clz{color:rgba(255,255,255,.55);font-weight:300;
+  transition:color .55s ease,font-weight .2s}
+.reel.live .sent .clz.on{color:#FFFFFF;font-weight:700}
+.reel.live .bars i{transition:background .5s ease}
+@media(max-width:700px){.reel.live{height:calc(var(--n,4) * 70vh + 20vh)}}
+
+/* One photograph at full width with the sentence on it. The type sits on the
+   left, where the picture is a plain wall, and the scrim only has to work there. */
+.belong{position:relative;overflow:hidden;background:#001B40;
+  min-height:clamp(420px,66vh,660px);display:flex;align-items:center}
+.belong img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:64% 40%}
+.belong .scrim{position:absolute;inset:0;
+  background:linear-gradient(95deg,rgba(0,27,64,.95) 0%,rgba(0,27,64,.88) 26%,
+    rgba(0,27,64,.60) 44%,rgba(0,27,64,.16) 64%,rgba(0,27,64,0) 80%)}
+.belong .in{position:relative;z-index:2;max-width:1520px;margin:0 auto;width:100%;
+  padding:clamp(36px,5vw,72px) clamp(18px,3vw,40px)}
+.belong .over{display:block;font-size:11.5px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:#7FD3F5}
+.belong .big{margin:clamp(14px,1.8vw,26px) 0 0;max-width:min(100%,600px);
+  font-size:clamp(25px,3.2vw,46px);font-weight:300;letter-spacing:-.04em;line-height:1.16;
+  color:#FFFFFF}
+.belong .sm{margin:clamp(18px,2.2vw,30px) 0 0;max-width:min(100%,430px);
+  font-size:clamp(14px,1.15vw,16.5px);font-weight:400;line-height:1.6;
+  color:rgba(255,255,255,.82)}
+.mo .belong img{transform:scale(1.05);transition:transform 1.6s cubic-bezier(.22,1,.36,1)}
+.mo .belong.rvin img{transform:none}
+@media(prefers-reduced-motion:reduce){.mo .belong img{transform:none;transition:none}}
+@media(max-width:760px){
+  .belong{min-height:clamp(380px,58vh,520px)}
+  .belong img{object-position:70% 34%}
+  .belong .scrim{background:linear-gradient(180deg,rgba(0,27,64,.34) 0%,
+    rgba(0,27,64,.62) 46%,rgba(0,27,64,.93) 100%)}
+  .belong .in{align-self:flex-end}
+  .belong .big,.belong .sm{max-width:none}
+}
+
+/* The learner profile. Without js, or under reduced motion, it is six lines on
+   the navy gradient. With js it plays through once, one quality at a time, each
+   on a colour from the brand book, and rests on the last. Nothing loops. */
+.lp{position:relative;overflow:hidden;
+  background:linear-gradient(170deg,#003A85 0%,#002B64 46%,#001B40 100%);color:#FFFFFF;
+  padding-block:clamp(48px,6vw,96px)}
+.lp .in{position:relative;z-index:2;max-width:1520px;margin:0 auto;
+  padding-inline:clamp(18px,3vw,40px)}
+.lp .bgs{display:none}
+.lp .over{display:block;font-size:11.5px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(255,255,255,.8)}
+.lp h2{margin:clamp(10px,1.2vw,16px) 0 0;font-size:clamp(16px,1.5vw,21px);font-weight:300;
+  letter-spacing:-.02em;line-height:1.3;color:rgba(255,255,255,.8)}
+.lpstack{margin-top:clamp(28px,3.4vw,50px);max-width:1180px}
+.lpline{margin:0;padding-block:clamp(5px,.7vw,10px);
+  font-size:clamp(20px,2.7vw,42px);font-weight:300;letter-spacing:-.035em;line-height:1.22}
+.lpline b{font-weight:600;color:#FFFFFF}
+.lpline span{color:rgba(255,255,255,.62)}
+.lprail{display:none}
+
+/* live: one at a time, on its own ground */
+.lp.live{display:flex;align-items:center;min-height:clamp(440px,72vh,700px)}
+.lp.live .bgs{display:block;position:absolute;inset:0;z-index:0}
+.lp.live .bgs i{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.lp.live .bgs i.on{opacity:1}
+.lp.live .in{width:100%}
+.lp.live .lpstack{position:relative;min-height:clamp(118px,11.5vw,166px);
+  max-width:min(100%,1040px)}
+.lp.live .lpline{position:absolute;inset:0;padding:0;opacity:0;transform:translateY(16px);
+  font-size:clamp(25px,4.1vw,60px);letter-spacing:-.045em;line-height:1.1;
+  transition:opacity .55s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.lp.live .lpline.on{opacity:1;transform:none}
+.lp.live .lprail{display:flex;gap:8px;padding-top:clamp(24px,3vw,44px)}
+.lp.live .lprail button{width:clamp(30px,3.6vw,58px);height:3px;border:0;border-radius:2px;
+  padding:0;background:rgba(255,255,255,.32);cursor:pointer;
+  transition:background .4s ease,transform .3s}
+.lp.live .lprail button:hover{transform:scaleY(2)}
+.lp.live .lprail button.on{background:#FFFFFF}
+.lp.live .lprail button:focus-visible{outline:2px solid #FFFFFF;outline-offset:4px}
+@media(max-width:700px){.lp.live{min-height:clamp(400px,64vh,560px)}
+  .lp.live .lpstack{max-width:none;min-height:clamp(120px,31vw,190px)}}
+
+/* ============ /campus ========================================================
+   The page a parent converts on. It did not exist: a brand had campuses, and a
+   city had campuses, but the campus itself had no page. */
+
+/* at a glance: the four facts, across the width, no boxes */
+.cshot{background:#FFFFFF}
+.cshot .in{max-width:1520px;margin:0 auto;padding-inline:clamp(18px,3vw,40px)}
+.cshot img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:22px}
+@media(max-width:700px){.cshot img{aspect-ratio:4/3}}
+/* three cells, not four: a fixed four column track left a hole when a campus
+   publishes no year range */
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:clamp(18px,2.4vw,44px);
+  padding-top:clamp(6px,1vw,14px);border-top:1px solid rgba(0,43,100,.14);margin-top:2px}
+.glance > div{padding-top:clamp(18px,2vw,28px)}
+.glance .k{display:block;font-size:11px;font-weight:700;letter-spacing:.15em;
+  text-transform:uppercase;color:#4D4D4D}
+.glance .v{display:block;font-size:clamp(16px,1.5vw,22px);font-weight:600;letter-spacing:-.024em;
+  line-height:1.24;color:#002B64;padding-top:9px}
+@media(max-width:820px){.glance{grid-template-columns:repeat(2,1fr)}}
+
+/* admissions in four steps, built static. EuroSchool put theirs in a carousel. */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,32px);
+  padding-top:clamp(28px,3.2vw,46px)}
+.step{padding-top:clamp(16px,1.8vw,24px);border-top:2px solid #00A3E0}
+.step .i{display:block;font-size:12.5px;font-weight:700;letter-spacing:.12em;color:#002B64;
+  font-variant-numeric:tabular-nums}
+.step .k{display:block;font-size:clamp(16px,1.45vw,21px);font-weight:600;letter-spacing:-.024em;
+  line-height:1.2;color:#002B64;padding-top:clamp(10px,1.1vw,15px)}
+.step .d{display:block;font-size:14px;font-weight:300;line-height:1.56;color:#4D4D4D;
+  padding-top:9px}
+.blk.alt .step{border-top-color:#00A3E0}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* where it is: the same India geometry as the atlas, so the boundary is complete */
+/* the official address for this campus, beside the facts rather than under them */
+.csite{display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,2vw,32px);
+  flex-wrap:wrap;margin-top:clamp(18px,2vw,28px);padding:clamp(16px,1.7vw,22px) clamp(18px,2vw,28px);
+  border:1px solid rgba(0,43,100,.16);border-radius:16px;text-decoration:none;color:#002B64;
+  transition:border-color .25s,background .25s}
+.csite:hover{border-color:#00A3E0;background:rgba(0,163,224,.06)}
+.csite .t{font-size:clamp(15px,1.3vw,18px);font-weight:600;letter-spacing:-.01em}
+.csite .u{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:400;
+  color:#4D4D4D;word-break:break-all}
+.csite .exi{width:12px;height:12px;flex:none;color:#007FAF}
+.loc{display:grid;grid-template-columns:minmax(0,.58fr) minmax(0,1fr);
+  gap:clamp(24px,4vw,70px);align-items:center;padding-top:clamp(24px,3vw,42px)}
+.lmap{background:#F7F9FB;border-radius:26px;padding:clamp(16px,2vw,28px)}
+.mmap{display:block;width:100%;height:auto;max-height:min(46vh,380px)}
+.ltx .k{display:block;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:#4D4D4D}
+.ltx .k.pad{padding-top:clamp(20px,2.2vw,30px)}
+.ltx .v{display:block;font-size:clamp(15px,1.3vw,18px);font-weight:300;line-height:1.62;
+  color:#002B64;padding-top:9px;max-width:44ch}
+@media(max-width:820px){.loc{grid-template-columns:1fr}.lmap{max-width:340px}}
+
+/* FAQs. Native details and summary, so they work with no javascript at all. */
+.faq{padding-top:clamp(22px,2.6vw,38px);border-top:1px solid rgba(0,43,100,.14);
+  margin-top:clamp(20px,2.4vw,34px)}
+.faq details{border-bottom:1px solid rgba(0,43,100,.14)}
+.faq summary{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;
+  cursor:pointer;list-style:none;padding-block:clamp(16px,1.9vw,26px);
+  font-size:clamp(15.5px,1.4vw,20px);font-weight:500;letter-spacing:-.02em;line-height:1.32;
+  color:#002B64;transition:color .2s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:#007FAF}
+.faq summary:after{content:"";flex:none;width:11px;height:11px;margin-top:.4em;
+  border-right:2px solid #007FAF;border-bottom:2px solid #007FAF;
+  transform:rotate(45deg);transition:transform .3s}
+.faq details[open] summary:after{transform:rotate(225deg)}
+.faq summary:focus-visible{outline:2px solid #007FAF;outline-offset:3px;border-radius:3px}
+.faq .a{font-size:clamp(14.5px,1.2vw,17px);font-weight:300;line-height:1.68;color:#4D4D4D;
+  max-width:70ch;padding-bottom:clamp(18px,2.2vw,30px)}
+.subh{margin:clamp(26px,3vw,42px) 0 clamp(10px,1.2vw,16px);font-size:11px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;color:#4D4D4D}
+
+/* /careers. Was one paragraph and a button, with a placeholder sentence set as
+   body copy. The reasons to join, then where the jobs actually are. */
+.why{background:linear-gradient(170deg,#003A85 0%,#002B64 46%,#001B40 100%);color:#FFFFFF;
+  padding-block:clamp(44px,5.4vw,88px)}
+.why .in{max-width:1520px;margin:0 auto;padding-inline:clamp(18px,3vw,40px)}
+.why .over{display:block;font-size:11.5px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:#7FD3F5}
+.why .wbig{margin:clamp(14px,1.8vw,26px) 0 0;max-width:20ch;
+  font-size:clamp(25px,3.3vw,50px);font-weight:300;letter-spacing:-.042em;line-height:1.14}
+.why .wbig b{font-weight:700;font-variant-numeric:tabular-nums}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,2.8vw,50px);
+  margin-top:clamp(34px,4vw,62px);padding-top:clamp(26px,3vw,42px);
+  border-top:1px solid rgba(255,255,255,.22)}
+.wgrid i{display:block;width:34px;height:3px;border-radius:2px;background:#00A3E0}
+.wgrid .k{display:block;font-size:clamp(17px,1.6vw,23px);font-weight:600;letter-spacing:-.026em;
+  line-height:1.18;padding-top:clamp(13px,1.4vw,18px)}
+.wgrid .d{display:block;font-size:14.5px;font-weight:300;line-height:1.6;
+  color:rgba(255,255,255,.8);padding-top:10px}
+@media(max-width:860px){.wgrid{grid-template-columns:1fr;gap:clamp(22px,4vw,30px)}}
+
+/* where we hire. Grouped by region and set as running text, so the block stays
+   five rows whether the network is eleven campuses or a hundred. */
+.hire{margin-top:clamp(24px,2.8vw,40px);border-top:1px solid rgba(0,43,100,.14)}
+.hrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(16px,2.4vw,40px);
+  padding-block:clamp(18px,2vw,28px);border-bottom:1px solid rgba(0,43,100,.14)}
+.hrow .rg{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:#4D4D4D;padding-top:.45em}
+.hrow .cs{font-size:clamp(16px,1.5vw,21px);font-weight:300;letter-spacing:-.022em;
+  line-height:1.55;color:#002B64}
+.hrow .cs b{font-weight:600}
+.hrow .cs i{font-style:normal;font-size:.68em;font-weight:700;color:#007FAF;
+  vertical-align:.32em;padding-left:1px}
+.hrow .cs u{text-decoration:none;font-size:.62em;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:#007FAF;padding-left:4px;white-space:nowrap}
+.hrow .cs s{text-decoration:none;color:rgba(0,43,100,.65)}  /* .34 was 2.04:1; separators are still text */
+@media(max-width:700px){.hrow{grid-template-columns:1fr;gap:8px}.hrow .rg{padding-top:0}}
+
+/* Careers: the hero action, repeated again at the foot of the board. */
+.phcta{max-width:1060px;margin:clamp(22px,2.4vw,34px) auto 0;
+  padding:0 clamp(18px,3vw,40px) clamp(22px,2.6vw,38px);text-align:center}
+
+/* Roles by function. One function open at a time, so the page is the same
+   length whether GEMS carries five vacancies or five hundred. */
+#roles{scroll-margin-top:calc(var(--hdh) + 14px)}
+.rlist{margin-top:clamp(26px,3vw,44px);border-top:1px solid rgba(0,43,100,.14)}
+.rlist details{border-bottom:1px solid rgba(0,43,100,.14)}
+.rlist summary{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;align-items:center;
+  gap:clamp(14px,2vw,32px);cursor:pointer;list-style:none;
+  padding-block:clamp(20px,2.2vw,30px)}
+.rlist summary::-webkit-details-marker{display:none}
+.rlist summary:focus-visible{outline:2px solid #007FAF;outline-offset:2px;border-radius:4px}
+.rlist .rn{font-size:clamp(21px,2.4vw,34px);font-weight:600;letter-spacing:-.03em;
+  color:var(--navy);transition:color .2s}
+.rlist .rs{font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:#4D4D4D;text-align:right}
+.rlist summary:after{content:"";width:11px;height:11px;justify-self:end;
+  border-right:2px solid #007FAF;border-bottom:2px solid #007FAF;
+  transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s}
+.rlist details[open] summary:after{transform:rotate(225deg) translate(-3px,-3px)}
+.rlist summary:hover .rn{color:#007FAF}
+.rlist .rb{padding-bottom:clamp(26px,3vw,40px)}
+.rlist .rb p{margin:0;max-width:72ch;font-size:clamp(15px,1.3vw,18px);font-weight:300;
+  line-height:1.66;color:#4D4D4D}
+/* the vacancies themselves. two columns, so ten roles are five rows and not ten. */
+.snote{margin:clamp(18px,2vw,26px) 0 0;padding:14px 22px;border:1px dashed rgba(0,43,100,.26);
+  border-radius:999px;background:#F7F9FB;font-size:13.5px;font-weight:300;color:#4D4D4D}
+.snote b{font-weight:700;color:var(--navy)}
+.rroles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:clamp(18px,2vw,26px)}
+.rrole{display:grid;grid-template-columns:minmax(0,1fr) 16px;align-content:center;gap:0 14px;
+  padding:18px 22px;border-radius:18px;background:#F7F9FB;text-decoration:none;
+  border:1px solid transparent;transition:background .18s,border-color .18s}
+.rrole:hover{background:#fff;border-color:rgba(0,43,100,.2)}
+.rrole .t{grid-area:1/1;font-size:clamp(15px,1.3vw,17.5px);font-weight:600;letter-spacing:-.018em;
+  color:var(--navy);line-height:1.34}
+.rrole .m{grid-area:2/1;display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.rrole .m em{font-style:normal;font-size:11.5px;font-weight:600;letter-spacing:.04em;
+  color:#4D4D4D;background:rgba(0,43,100,.07);border-radius:999px;padding:4px 11px}
+/* the count leads the row when a role runs at more campuses than can be named */
+.rrole .m em.n{color:var(--navy);background:rgba(0,43,100,.14);font-weight:700}
+.rrole .arw{grid-area:1/2/3/3;align-self:center;justify-self:end;color:var(--navy);
+  font-size:17px;line-height:1;transition:transform .18s,color .18s}
+/* #007FAF is 4.27:1 on the tile's #F7F9FB ground; it only clears AA once the
+   tile goes white on hover */
+.rrole:hover .arw{color:#007FAF;transform:translateX(3px)}
+.rrole:focus-visible{outline:2px solid #007FAF;outline-offset:2px}
+.rlink{display:inline-block;margin-top:clamp(16px,1.8vw,22px);font-size:14.5px;font-weight:600;
+  color:#007FAF;text-decoration:none}
+.rlink:hover{text-decoration:underline}
+.rfoot{display:flex;align-items:center;gap:clamp(16px,2vw,28px);flex-wrap:wrap;
+  margin-top:clamp(28px,3.2vw,44px)}
+.rfoot span{font-size:14.5px;font-weight:300;color:#4D4D4D}
+@media(max-width:760px){
+  .rlist summary{grid-template-columns:minmax(0,1fr) 14px;row-gap:6px}
+  .rlist .rs{grid-column:1;text-align:left}
+  .rlist summary:after{grid-row:1;grid-column:2}
+  .rroles{grid-template-columns:1fr}
+  .snote{border-radius:18px}
+}
+@media(min-width:761px) and (max-width:1180px){
+  .rroles{grid-template-columns:1fr 1fr}
+}
+
+/* /contact. The page opens by asking why you are here, not with a form. The
+   campus door is the largest because it is the one the central site keeps losing:
+   a family arrives for one school in one city and the group page cannot help. */
+.croute{display:grid;grid-template-columns:1.08fr 1fr;gap:14px;align-items:stretch}
+.cbig{grid-row:1/4;position:relative;overflow:hidden;display:flex;flex-direction:column;
+  min-height:440px;padding:clamp(28px,3vw,46px);border-radius:26px;text-decoration:none;
+  color:#fff;background:linear-gradient(162deg,#003A85 0%,#002B64 48%,#001B40 100%)}
+/* India is 1000 by 1137, so the map is sized by height and sits whole inside the
+   card. Cropping a map of India is not a styling choice. */
+.cbig .imap{position:absolute;right:clamp(10px,2vw,26px);top:50%;transform:translateY(-50%);
+  height:84%;width:auto;pointer-events:none}
+.cbig>span{position:relative}
+.cbig .ov{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:#7FD3F5}
+.cbig .t{margin-top:auto;padding-top:clamp(26px,3vw,44px);font-size:clamp(28px,3.2vw,46px);
+  font-weight:700;letter-spacing:-.04em;line-height:1.04;max-width:11ch}
+.cbig .d{max-width:30ch;padding-top:14px;font-size:clamp(14.5px,1.2vw,17px);font-weight:300;
+  line-height:1.62;color:rgba(255,255,255,.84)}
+.cbig .go{padding-top:clamp(20px,2.2vw,28px);font-size:14.5px;font-weight:600;color:#7FD3F5}
+.cbig:hover .go{text-decoration:underline}
+
+.ccard{display:grid;grid-template-columns:minmax(0,1fr) 16px;align-content:center;
+  gap:0 16px;padding:clamp(22px,2.4vw,32px);border-radius:26px;background:#F1F1F1;
+  text-decoration:none;border:1px solid transparent;transition:background .18s,border-color .18s}
+a.ccard:hover{background:#fff;border-color:rgba(0,43,100,.2)}
+.ccard .t{grid-area:1/1;font-size:clamp(19px,1.9vw,26px);font-weight:700;letter-spacing:-.032em;
+  color:var(--navy)}
+.ccard .d{grid-area:2/1;padding-top:10px;font-size:14.5px;font-weight:300;line-height:1.6;
+  color:#4D4D4D}
+.ccard .arw{grid-area:1/2/3/3;align-self:center;justify-self:end;color:var(--navy);
+  font-size:18px;line-height:1;transition:transform .18s,color .18s}
+a.ccard:hover .arw{color:#007FAF;transform:translateX(3px)}
+.ccard.ho{grid-template-columns:1fr}
+.ccard.ho .d{grid-area:auto}
+.ccard.ho .acts{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}
+.ccard.ho .acts a{font-size:13.5px;font-weight:600;color:var(--navy);text-decoration:none;
+  background:#fff;border-radius:999px;padding:9px 18px;transition:color .18s}
+.ccard.ho .acts a:hover{color:#007FAF}
+.cbtn.sm{margin-top:clamp(16px,1.8vw,22px);font-size:13.5px;padding:10px 20px}
+@media(max-width:900px){
+  .croute{grid-template-columns:1fr}
+  .cbig{grid-row:auto;min-height:380px}
+  .cbig .imap{height:70%;opacity:.8}
+  .cbig .t,.cbig .d{max-width:none}
+}
+
+/* the page used to end on a 44px claim about transformative learning environments,
+   which was my copy, not GEMS', and said nothing. Two facts and two links instead. */
+.blk.onward .in{max-width:1060px}
+.onw{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr) auto;align-items:center;
+  gap:clamp(16px,2.4vw,40px);text-decoration:none;color:#002B64;
+  padding-block:clamp(22px,2.6vw,34px);border-top:1px solid rgba(0,43,100,.14);
+  transition:padding-left .35s cubic-bezier(.22,1,.36,1)}
+.onw:last-child{border-bottom:1px solid rgba(0,43,100,.14)}
+.onw:hover{padding-left:10px}
+.onw .t{display:block;font-size:clamp(21px,2.1vw,30px);font-weight:600;letter-spacing:-.03em;
+  line-height:1.16;transition:color .2s}
+.onw:hover .t{color:#007FAF}
+.onw .d{display:block;font-size:clamp(14px,1.2vw,16.5px);font-weight:300;line-height:1.6;
+  color:#4D4D4D;max-width:46ch}
+.onw .arw{font-size:24px;font-weight:300;color:#007FAF;line-height:1;
+  transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.onw:hover .arw{transform:translateX(6px)}
+@media(max-width:720px){.onw{grid-template-columns:1fr;gap:6px}.onw .arw{display:none}
+  .onw .d{padding-top:8px}}
+
+/* What we believe. Everything here used to be centred: a centred eyebrow, a centred
+   vision, a centred mission, then a left aligned values row, so the block had no
+   axis at all. One left axis now, and the colour comes from the brand book rather
+   than from a decorative rule. */
+.believe{background:#F7F9FB}
+.believe .eyeb{display:block;font-size:11.5px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:#007FAF}
+.believe .lab{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:#4D4D4D}
+.vm{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+  gap:clamp(26px,4vw,84px);align-items:start;margin-top:clamp(22px,2.8vw,42px)}
+.vision{margin:clamp(10px,1.2vw,16px) 0 0;max-width:20ch;font-size:clamp(27px,3.2vw,48px);
+  font-weight:300;letter-spacing:-.04em;line-height:1.14;color:#002B64}
+.mission{margin:clamp(10px,1.2vw,16px) 0 0;max-width:48ch;
+  font-size:clamp(15.5px,1.25vw,18px);font-weight:300;line-height:1.7;color:#4D4D4D}
+.believe .vlab{margin-top:clamp(40px,4.8vw,74px);padding-top:clamp(26px,3vw,42px);
+  border-top:1px solid rgba(0,43,100,.14)}
+.vfour{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.8vw,50px);
+  margin-top:clamp(20px,2.4vw,34px)}
+/* Icons were taken out once, on the view that a stock star, handshake, heart and
+   lightbulb say nothing the four words do not. Asif asked for them back on
+   16 Dec 2026. They are drawn on the site's own 24 unit grid at its own stroke
+   weight rather than pulled from a set, and they take the value's brand colour,
+   so the row still reads as one thing. The accent dash stayed gone. */
+.vfour .vi{display:block;width:clamp(26px,2.2vw,32px);height:auto;color:var(--c,#002B64);
+  margin-bottom:clamp(12px,1.1vw,16px)}
+.vfour .n{display:block;font-size:clamp(23px,2.3vw,36px);font-weight:700;
+  letter-spacing:-.034em;line-height:1.1;color:var(--c,#002B64)}
+.vfour .d{display:block;font-size:14.5px;font-weight:300;line-height:1.6;color:#4D4D4D;
+  padding-top:11px;max-width:26ch}
+@media(max-width:900px){.vm{grid-template-columns:1fr;gap:clamp(22px,4vw,30px)}}
+@media(max-width:820px){.vfour{grid-template-columns:repeat(2,1fr);gap:clamp(22px,4vw,34px)}}
+@media(max-width:460px){.vfour{grid-template-columns:1fr}}
+
+/* core values and learner profile: numbered tiles */
+.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  padding-top:clamp(34px,4.2vw,58px);text-align:left}
+.vals.three{grid-template-columns:repeat(3,1fr)}
+.vals .t{background:#F1F1F1;border-radius:26px;padding:clamp(24px,2.4vw,34px);
+  display:flex;flex-direction:column;min-height:clamp(180px,17vw,230px)}
+.vals .num{font-size:12px;font-weight:600;letter-spacing:.14em;color:rgba(0,43,100,.72);
+  font-variant-numeric:tabular-nums}
+.vals .n{font-size:clamp(17px,1.5vw,22px);font-weight:600;letter-spacing:-.022em;line-height:1.2;
+  padding-top:clamp(16px,1.8vw,26px);margin-top:auto}
+.vals p{font-size:14.5px;font-weight:300;line-height:1.55;color:rgba(0,43,100,.68);padding-top:9px}
+.vals .n.solo{font-size:clamp(17px,1.45vw,21px);font-weight:400;letter-spacing:-.018em;line-height:1.32}
+
+/* tiles invert when the section itself is grey */
+.blk.alt .vals .t{background:#fff}
+@media(max-width:980px){.vals,.vals.three{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.vals,.vals.three{grid-template-columns:1fr}
+  .vals .t{min-height:0}}
+
+/* simple form */
+.form{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:760px;padding-top:clamp(24px,3vw,38px)}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(0,43,100,.72);padding-bottom:8px}
+.form input,.form select,.form textarea{width:100%;font:inherit;font-size:16px;font-weight:300;color:var(--navy);
+  background:#fff;border:1px solid rgba(0,43,100,.06);border-radius:999px;padding:14px 18px}
+.form textarea{border-radius:18px}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--line)}
+.form .send{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:16px 32px;font-size:14px;font-weight:600;
+  letter-spacing:.02em;cursor:pointer;width:fit-content;transition:.18s}
+.form .send:hover{background:#00A3E0}
+/* The form now says one of four things, and the difference between "sent" and
+   "did not send" has to survive being read in a hurry on a phone. #00A3E0 is
+   2.87:1 on white, so the status line takes the darkest step that still reads
+   as the brand blue. */
+.said{grid-column:1/-1;font-size:14.5px;font-weight:400;color:#007FAF;padding-top:4px;
+  line-height:1.5}
+.said.ok{color:#025E63;font-weight:500}
+.said.err{color:#8E1558;font-weight:500}
+/* the waitlist form, replicated from gemseducationindia.com/admission. radios and
+   the consent box are not fields with a label above them, so they opt out of the
+   uppercase label treatment the text inputs use. */
+.wform .radios{display:flex;align-items:center;gap:clamp(14px,2vw,26px);flex-wrap:wrap;
+  padding:4px 0 2px}
+.wform .radios .lg{font-size:15px;font-weight:400;color:var(--navy)}
+.wform .rd{display:inline-flex;align-items:center;gap:9px;padding:0;cursor:pointer;
+  font-size:15px;font-weight:300;color:var(--navy);text-transform:none;letter-spacing:0}
+.wform .rd input{width:18px;height:18px;flex:none;accent-color:#00A3E0;margin:0;padding:0;
+  border-radius:50%}
+.wform .rd span{padding:0}
+.wform .agree{padding-top:2px}
+.wform .ck{display:flex;align-items:flex-start;gap:11px;cursor:pointer;padding:0;
+  font-size:14.5px;font-weight:300;line-height:1.55;color:var(--navy);
+  text-transform:none;letter-spacing:0}
+.wform .ck input{width:18px;height:18px;flex:none;accent-color:#00A3E0;margin:2px 0 0;padding:0;
+  border-radius:4px}
+.wform .ck span{padding:0}
+.nav a .exi,.mob a .exi{width:9px;height:9px;margin-left:5px;opacity:.5;
+  vertical-align:baseline;display:inline-block}
+.nav a:hover .exi,.mob a:hover .exi{opacity:.85}
+
+/* the waitlist: reasons on one side, form on the other, one section */
+.wl-sec{padding-top:clamp(10px,1.4vw,20px)}
+.wgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  gap:clamp(30px,5vw,88px);align-items:start}
+.wgrid .wl h2{margin:0;font-weight:300;letter-spacing:-.03em;line-height:1.04;
+  font-size:clamp(28px,3.6vw,50px);color:var(--navy)}
+.wgrid .wl-sub{margin:14px 0 0;font-size:15px;font-weight:300;line-height:1.6;color:#4D4D4D;
+  max-width:30ch}
+.wgrid .whyl{margin-top:clamp(24px,3vw,36px)}
+.wgrid .whyl li{font-size:14.5px;padding:12px 0 12px 28px}
+.wgrid .whyl li::before{top:20px;width:7px;height:7px}
+.wgrid .form{padding-top:0;max-width:none}
+.wend{padding-block:clamp(34px,4vw,56px)}
+.wend .lnks{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0}
+.wend .lnks span{font-size:14px;font-weight:600;color:var(--navy);padding-right:4px}
+.wend .lnks a{display:inline-flex;align-items:center;border:1px solid rgba(0,43,100,.24);
+  border-radius:999px;padding:10px 19px;font-size:14px;font-weight:500;color:var(--navy);
+  transition:background .18s,border-color .18s,color .18s}
+.wend .lnks a:hover{background:var(--navy);border-color:var(--navy);color:#FFFFFF}
+@media(min-width:1000px){.wgrid .wl{position:sticky;top:calc(var(--hdh) + 26px)}}
+@media(max-width:900px){.wgrid{grid-template-columns:1fr;gap:28px}
+  .wgrid .wl h2 br{display:none}}
+
+/* Beyond the Bell */
+.lede.big{margin:0;max-width:62ch;font-size:clamp(16px,1.5vw,21px);line-height:1.62;
+  font-weight:300;color:#4D4D4D}
+.btbc{display:grid;gap:clamp(14px,1.8vw,22px);grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  padding-top:clamp(24px,3vw,38px)}
+.btbcat{background:#fff;border:1px solid rgba(0,43,100,.12);border-radius:20px;
+  padding:clamp(20px,2.3vw,28px);display:grid;gap:10px;align-content:start}
+.btbcat h3{margin:0;font-size:clamp(17px,1.6vw,22px);font-weight:600;letter-spacing:-.022em;
+  color:var(--navy)}
+.btbcat p{margin:0;font-size:14.5px;line-height:1.6;font-weight:300;color:#4D4D4D}
+.btbcat .ct{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
+.btbcat .ct span{font-size:11.5px;font-weight:500;padding:6px 11px;border-radius:999px;
+  background:#F1F1F1;color:var(--navy)}
+.btbl{padding-top:clamp(22px,2.6vw,34px)}
+.btbl .bh{margin:clamp(22px,2.6vw,34px) 0 2px;font-size:11px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(0,43,100,.72)}
+.btbl .bh:first-child{margin-top:0}
+.btbl .row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) auto;
+  gap:8px clamp(14px,2vw,30px);align-items:baseline;padding:15px 0;
+  border-bottom:1px solid rgba(0,43,100,.12)}
+.btbl .row .nm{display:block;font-size:16px;font-weight:600;color:var(--navy);letter-spacing:-.015em}
+.btbl .row .sm{display:block;padding-top:4px;font-size:13.5px;font-weight:300;color:#4D4D4D;
+  line-height:1.5}
+.btbl .row .mid{font-size:14.5px;font-weight:300;color:#4D4D4D}
+.btbl .row .end{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(0,43,100,.72);text-align:right;white-space:nowrap}
+.btbl .row .end.soon{color:#007FAF}
+@media(max-width:760px){
+  .btbl .row{grid-template-columns:minmax(0,1fr) auto;gap:3px 12px}
+  .btbl .row .mid{grid-column:1;order:3}.btbl .row .end{grid-column:2;grid-row:1}
+}
+.whyl{list-style:none;margin:clamp(20px,2.4vw,30px) 0 0;padding:0;display:grid;gap:0;
+  max-width:62ch}
+.whyl li{position:relative;padding:14px 0 14px 34px;border-top:1px solid rgba(0,43,100,.12);
+  font-size:clamp(15px,1.35vw,18px);font-weight:300;line-height:1.55;color:var(--navy)}
+.whyl li:last-child{border-bottom:1px solid rgba(0,43,100,.12)}
+.whyl li::before{content:"";position:absolute;left:4px;top:23px;width:9px;height:9px;
+  border-radius:50%;background:#00A3E0}
+.wform .safe{margin:0;font-size:13px;font-weight:300;line-height:1.6;color:#4D4D4D}
+.wform select:invalid,.wform select option[value=""]{color:#4D4D4D}
+.wform select:disabled{background:#F1F1F1;color:#4D4D4D;cursor:not-allowed}
+@media(max-width:700px){.wform .radios{align-items:flex-start;flex-direction:column;gap:10px}}
+@media(max-width:700px){.form{grid-template-columns:1fr}}
+
