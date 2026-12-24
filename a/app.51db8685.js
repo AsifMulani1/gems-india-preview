@@ -679,12 +679,15 @@ var LEADERS=[
     initials tile the wall used in the meantime stays in the code, because the
     next person to join will arrive before their headshot does. */
  ["T.K. Arunachalam","Chief Operation Officer","arunachalam"],
+ /* Murli up to fourth and Sudhir ahead of Dr Pandey, on Asif's instruction of
+    24 Dec 2026. This no longer matches the order on GEMS' own chart, which ran
+    Vohra, Sukhani, Pandey, then Chitnis, Krishna Kumar and Murli last. */
+ ["Murli Krishna V","Director of Finance","murli"],
  ["Dr. Amrita Vohra","Chief Learning Officer","vohra"],
  ["Jitendra Sukhani","Chief Financial Officer","sukhani"],
- ["Dr. Ashok Pandey","Lead Mentor","pandey"],
  ["Sudhir Chitnis","COO, Cluster States and Affordable School Division","chitnis"],
+ ["Dr. Ashok Pandey","Lead Mentor","pandey"],
  ["S Krishna Kumar","COO, GEMS Education, Kochi Campus","krishnakumar"],
- ["Murli Krishna V","Director of Finance","murli"],
  ["Tarsem Kumar","Senior Vice President, Finance","tarsem"],
  ["Dr. Dheeraj Mehrotra","Vice President","mehrotra"],
  ["Kritika Joshi","Vice President HR","joshi"],
