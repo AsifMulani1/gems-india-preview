@@ -791,8 +791,20 @@ sup.fm{font-size:.48em;font-weight:700;vertical-align:super;color:var(--line);pa
 .prevw .ct.soon{color:#007FAF;font-weight:600}
 /* one campus in a three column grid left two thirds of the row empty, and at
    two thirds the 4:3 card became a 1000px photo that swamped the page */
-.cgrid[data-n="1"] .prevw{grid-column:1/-1}
+/* The campus grid is the brand page. One tile size whatever the brand, the
+   number of columns following the number of campuses rather than a fixed three
+   that left Modern Academy's two sitting in a ragged row of thirds. */
+.cgrid{display:grid;gap:clamp(14px,1.8vw,26px);grid-template-columns:repeat(3,1fr)}
+.cgrid[data-n="1"]{grid-template-columns:1fr}
+.cgrid[data-n="2"],.cgrid[data-n="4"]{grid-template-columns:repeat(2,1fr)}
 .cgrid[data-n="1"] .prevw .ph{aspect-ratio:21/9}
+/* a campus that has not opened says so on the picture, so the line underneath
+   is free to carry the boards instead of repeating the status */
+.prevw .ph .chip{position:absolute;left:12px;top:12px;z-index:2;
+  background:#002B64;color:#FFFFFF;font-size:11px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;padding:7px 12px;border-radius:999px;line-height:1}
+@media(max-width:820px){.cgrid,.cgrid[data-n="2"],.cgrid[data-n="4"]{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cgrid,.cgrid[data-n="2"],.cgrid[data-n="4"]{grid-template-columns:1fr}}
 @media(max-width:700px){.cgrid[data-n="1"] .prevw .ph{aspect-ratio:4/3}}
 .stip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;font-size:12.5px;
   font-weight:600;padding:7px 11px;white-space:nowrap;opacity:0;transform:translate(-50%,-165%);transition:opacity .15s}
@@ -1154,6 +1166,37 @@ body.menu-open{overflow:hidden}
 .ph .sub{max-width:52ch;margin-inline:auto}
 /* a brand's own mark above its name, at the optical area the brands wall uses */
 .ph .bmk{display:flex;justify-content:center;padding-bottom:clamp(16px,2vw,28px)}
+
+/* ---- the brand page's own band ------------------------------------------
+   Every other inner page opens on something to look at. This one opened on
+   four hundred pixels of centred type on white, with the campus photography
+   below a thousand. The band carries the mark, the name, the one line and the
+   four facts together, on the same ground the brand wall uses, so the page
+   lands on its campuses almost at once. */
+.bhero{background:linear-gradient(165deg,#F7F9FB 0%,#F1F1F1 100%);color:var(--navy);
+  padding-block:clamp(26px,3vw,44px) clamp(30px,3.6vw,58px)}
+.bhero .in{max-width:1520px;margin:0 auto;padding-inline:clamp(18px,3vw,40px)}
+/* not .row: the campus list already owns that class and lends it a rule top and
+   bottom, which drew a stray line right across the band */
+.bhero .brow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  gap:clamp(30px,5vw,96px);align-items:center}
+.bhero .bmk{display:block;padding-bottom:clamp(20px,2.4vw,34px)}
+.bhero .bmk img{display:block;width:auto;max-width:min(100%,420px);object-fit:contain}
+.bhero h1{margin:0;font-size:clamp(30px,3.6vw,54px);font-weight:800;letter-spacing:-.042em;
+  line-height:1.04;max-width:16ch}
+.bhero .sub{margin:0;font-size:clamp(16px,1.3vw,19px);font-weight:300;line-height:1.55;
+  color:rgba(0,43,100,.72);max-width:48ch;padding-top:clamp(14px,1.5vw,20px)}
+/* the facts sit beside the name rather than under it, two by two, so the band
+   is one screen's worth of page instead of two */
+.bhero .glance{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0;
+  gap:clamp(16px,2vw,30px) clamp(20px,2.6vw,44px)}
+.bhero .glance > div{padding-top:0;border-top:1px solid rgba(0,43,100,.16);
+  padding-block:clamp(12px,1.4vw,18px) 0}
+@media(max-width:980px){
+  .bhero .brow{grid-template-columns:1fr;gap:clamp(26px,4vw,40px)}
+  .bhero .bmk img{max-width:min(100%,300px)}
+  .bhero h1,.bhero .sub{max-width:none}
+}
 .ph .bmk img{display:block;width:auto}
 /* a heading in its own column, body in the other, so short pages still fill the width */
 @media(min-width:900px){

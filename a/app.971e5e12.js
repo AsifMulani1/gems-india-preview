@@ -827,11 +827,14 @@ function brandBy(s){for(var i=0;i<BRANDS.length;i++) if(BRANDS[i][0]===s) return
 function campusesIn(city){return network().filter(function(r){return r[1]===city;});}
 function allCities(){var m={};network().forEach(function(r){m[r[1]]=1;});return Object.keys(m).sort();}
 
+function crumbHTML(crumbs){
+  return '<nav class="crumb">'+crumbs.map(function(c,i){
+    return (c[1]?'<a href="'+c[1]+'">'+esc(c[0])+'</a>':'<span>'+esc(c[0])+'</span>')+
+           (i<crumbs.length-1?'<span>/</span>':'');}).join("")+'</nav>';
+}
 function head(crumbs,title,sub,above){
   return '<section class="ph"><div class="in">'+
-    '<nav class="crumb">'+crumbs.map(function(c,i){
-      return (c[1]?'<a href="'+c[1]+'">'+esc(c[0])+'</a>':'<span>'+esc(c[0])+'</span>')+
-             (i<crumbs.length-1?'<span>/</span>':'');}).join("")+'</nav>'+
+    crumbHTML(crumbs)+
     (above||'')+'<h1>'+title+'</h1>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')+
     '</div></section>';
 }
@@ -1652,29 +1655,48 @@ function pBrand(s){
 
   /* A campus is what a parent came for, so each one is a card they can see
      rather than a line in a list, and it leads to the campus's own page. */
+  /* The status rides on the picture and the boards sit under it, so a campus
+     never says the same thing twice. A campus that has not opened still names
+     no board, which is the rule everywhere else on the site. */
   function card(r){
     var u=campusSite(r);
     return '<a class="prevw" href="'+campusHref(r)+'"'+campusAttr(r)+
       (u?' title="'+esc(siteHost(u))+'"':'')+'>'+
       '<span class="ph"><img src="'+IMGS[r[3]]+
-        '" alt="Students at a GEMS school in India" loading="lazy"></span>'+
+        '" alt="Students at a GEMS school in India" loading="lazy">'+
+      (r[4]?'<span class="chip">Opening April 2027</span>':'')+'</span>'+
       '<span class="tx"><span class="nm">'+esc(r[1])+(u?EXTICON:'')+'</span>'+
-      '<span class="ct'+(r[4]?' soon':'')+'">'+esc(campusMeta(r))+'</span></span></a>';
+      (r[4]?'':'<span class="ct">'+esc(curOfCampus(r).join(" \u00b7 "))+'</span>')+
+      '</span></a>';
   }
 
-  return head([["Home","#/"],["School brands","#/brands"],[b[1],null]],
-      '<b>'+esc(b[1])+'</b>', b[5],
-      lg ? '<span class="bmk"><img src="'+LOGOS[lg]+'" alt="'+esc(b[1])+
-           ' logo" style="height:'+markHeight(b[0],26000)+'px"></span>' : '')+
-    /* No brand band photo. The placeholder set has eleven pictures and GEMS
-       Millennium School alone has seven campuses, so whichever one the band
-       used was already a card below it. The grid is the imagery. */
-    blk("",'<div class="glance">'+facts.filter(function(t){ return t[1]; })
-      .map(function(t){
-        return '<div><span class="k">'+esc(t[0])+'</span><span class="v">'+
-          esc(t[1])+'</span></div>'; }).join("")+'</div>')+
-    blk("alt",lead('<b>'+camp.length+'</b> '+(camp.length===1?'campus':'campuses')+'.')+
-      '<div class="grid3 cgrid" data-n="'+camp.length+'">'+
+  /* Still no brand band photograph. The placeholder set has eleven pictures and
+     GEMS Millennium School alone has seven campuses, so whichever one a band
+     used would already be a card below it. The campuses are the imagery, so the
+     page is built to reach them fast rather than to decorate the way there.
+
+     Until 26 Dec 2026 this page said each fact three or four times: the line
+     under the name, then the facts row, then a heading reading "2 campuses.",
+     then the cards. 115 words felt like a wall of text because almost none of
+     them were new. The mark, the name, the line and the facts now share one
+     band, the heading is gone, and the photography starts about four hundred
+     pixels higher up the page. */
+  return '<section class="bhero"><div class="in">'+
+      crumbHTML([["Home","#/"],["School brands","#/brands"],[b[1],null]])+
+      '<div class="brow">'+
+        '<div class="who">'+
+          (lg ? '<span class="bmk"><img src="'+LOGOS[lg]+'" alt="'+esc(b[1])+
+                ' logo" style="height:'+markHeight(b[0],52000)+'px"></span>' : '')+
+          '<h1>'+esc(b[1])+'</h1>'+
+          '<p class="sub">'+esc(b[5])+'</p>'+
+        '</div>'+
+        '<div class="glance">'+facts.filter(function(t){ return t[1]; })
+          .map(function(t){
+            return '<div><span class="k">'+esc(t[0])+'</span><span class="v">'+
+              esc(t[1])+'</span></div>'; }).join("")+'</div>'+
+      '</div>'+
+    '</div></section>'+
+    blk("",'<div class="cgrid" data-n="'+camp.length+'">'+
         camp.map(card).join("")+'</div>')+
 
     /* Seven campuses in thirteen cities means most parents who reach this page
@@ -2598,7 +2620,9 @@ function wireMotion(){
   document.documentElement.classList.add("mo");   /* css only arms motion when this runs */
 
   /* grids hand the reveal down to their own children so the set staggers */
-  var STAG=".vals,.nstat,.vlist,.bento,.grid3,.grid4,.nlist,.cmp,.rows,.bwall,.fwall";
+  /* .cgrid joined the list when the brand page stopped borrowing .grid3; without
+     it the campus cards arrived all at once while every other grid staggered */
+  var STAG=".vals,.nstat,.vlist,.bento,.grid3,.grid4,.cgrid,.nlist,.cmp,.rows,.bwall,.fwall";
   var units=[];
   var seeds=[].slice.call(document.querySelectorAll(
     "#app section > .in > *, #app .ap-hero > *, #app .cmp-wrap > *, "+
