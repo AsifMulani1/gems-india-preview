@@ -1411,8 +1411,12 @@ function pBrands(){
      here sized tiles by brand, but its spans summed to 28 of a 12 column grid,
      so the sixth brand was orphaned on a row of its own, and the widest tile
      held GEMS Modern Academy, which has two campuses, beside a narrower
-     Millennium that has seven. Size that contradicts the number printed inside
-     the tile is worse than no size at all. */
+     Millennium that has seven. Size that contradicts the content is worse than
+     no size at all, and now there is no count on the tile to contradict:
+     Asif took it off on 26 Dec 2026, for the same reason it came off the
+     curricula wall. Seven beside one ranks the brands, and a creche being one
+     creche is not a weakness. The comparison table below still counts, because
+     counting is the whole point of a comparison. */
   /* the signed group line, not the open network: this page said 16 campuses in
      14 cities two clicks from a home page that says 30 across 17 */
   var F=figures();
@@ -1429,7 +1433,7 @@ function pBrands(){
       '<span class="bot"><span class="tx"><span class="nm">'+esc(b[1])+'</span>'+
         '<span class="mt">'+curOf(b).map(function(c){ return '<i>'+esc(c)+'</i>'; }).join("")+
         (opening?'<i class="opn">Opening April 2027</i>':'')+'</span></span>'+
-        '<span class="no"><b>'+n+'</b><em>'+(n===1?'campus':'campuses')+'</em></span></span></a>';
+      '</span></a>';
   }
 
   /* menus are in the markup, not built by script, so the page reads without js */
@@ -1559,11 +1563,6 @@ function wireBrands(){
     cards.forEach(function(c){
       var rows=hitRows(c,st), m=rows.length>0;
       c.classList.toggle("dim",!m);
-      /* the number printed in the tile is the number the filter is talking
-         about, or the tile contradicts the tally directly underneath it */
-      var nb=c.querySelector(".no b"), ne=c.querySelector(".no em");
-      if(nb) nb.textContent=rows.length;
-      if(ne) ne.textContent=rows.length===1?"campus":"campuses";
       if(!m) return;
       n++; camp+=rows.length;
       rows.forEach(function(r){ cities[r[1]]=1; });

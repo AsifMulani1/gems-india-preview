@@ -569,11 +569,6 @@ sup.fm{font-size:.48em;font-weight:700;vertical-align:super;color:var(--line);pa
 .bmark .mt{display:flex;gap:6px;flex-wrap:wrap;padding-top:11px}
 .bmark .mt i{font-style:normal;font-size:11px;font-weight:600;line-height:1;padding:6px 11px;
   border-radius:999px;background:#FFFFFF;color:#002B64}
-.bmark .no{flex:none;text-align:right}
-.bmark .no b{display:block;font-size:clamp(30px,3vw,46px);font-weight:300;letter-spacing:-.05em;
-  line-height:.86;font-variant-numeric:tabular-nums}
-.bmark .no em{display:block;font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.1em;
-  text-transform:uppercase;color:#4D4D4D;padding-top:9px;white-space:nowrap}
 .bmark .mt i.opn{background:#002B64;color:#FFFFFF;letter-spacing:.06em;text-transform:uppercase}
 /* the one that has not opened yet sits apart, across the foot of the wall */
 .bmark.wide{flex-direction:row;align-items:center;gap:clamp(24px,4vw,70px)}
@@ -584,8 +579,11 @@ sup.fm{font-size:.48em;font-weight:700;vertical-align:super;color:var(--line);pa
 .bmark.dim:hover{opacity:.7;transform:none;box-shadow:none;
   background:linear-gradient(165deg,#F7F9FB 0%,#F1F1F1 100%)}
 .bmark.dim:hover:after{transform:scaleX(0)}
-/* a brand left alone at the end takes the row rather than sitting in a hole */
-.bmark:last-child:nth-child(3n+1){grid-column:1/-1}
+/* A brand left alone at the end used to take the whole row rather than sit in a
+   hole, which worked while the campus count anchored its right side. With the
+   count gone that was a full width tile holding a logo and two words, so the
+   wall goes back to its own rule: one tile size for every brand, and a short
+   last row reads as a grid rather than as a mistake. */
 /* the tile arrives first, the mark settles into it */
 .mo .bmark .mk img{opacity:0;transition:opacity .8s ease .2s}
 .mo .bmark.rvin .mk img{opacity:1}
@@ -595,11 +593,13 @@ sup.fm{font-size:.48em;font-weight:700;vertical-align:super;color:var(--line);pa
   .bmark.wide{grid-column:1/-1}
   /* a tile left alone at the end of an odd set takes the row rather than
      leaving a hole beside it */
-  .bmark:last-child:nth-child(odd),
+  /* same here: an odd tile at the end keeps the size of the rest */
   .bmark:nth-child(odd):nth-last-child(2):has(+ .bmark.wide){grid-column:1/-1}
 }
 @media(max-width:620px){
   .bmark,.bmark.wide{grid-column:1/-1;min-height:200px;flex-direction:column}
+  .bmark.wide .mk{padding-bottom:clamp(20px,2.2vw,32px)}
+  .bmark.wide .bot{align-items:flex-end}
   .bmark.wide .mk{padding-bottom:clamp(20px,2.2vw,32px)}
   .bmark.wide .bot{align-items:flex-end}
 }
