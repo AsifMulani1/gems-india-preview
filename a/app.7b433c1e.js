@@ -353,7 +353,12 @@ buildAtlas();
     v.src=v.dataset.src;
     var p=v.play(); if(p&&p.catch) p.catch(function(){});
   }
-  var go=function(){ (window.requestIdleCallback||setTimeout)(load,600); };
+  /* requestIdleCallback takes an options object, not a number, so the shared
+     call threw and the film never loaded on any browser that has it. */
+  var go=function(){
+    if(window.requestIdleCallback) requestIdleCallback(load,{timeout:1500});
+    else setTimeout(load,600);
+  };
   if(document.readyState==="complete") go();
   else window.addEventListener("load",go,{once:true});
 })();
@@ -3500,15 +3505,32 @@ function wireForm(){
   });
 }
 
+/* The sheet covers the screen and locks the page behind it, so every way out
+   has to work: the burger again, a tap on the page behind, and Escape. Until
+   26 Dec 2026 only the first did, which left anyone who missed the button on a
+   screen that would not scroll. */
+function setMenu(open){
+  var m=el("mob"); if(!m) return;
+  m.hidden=!open;
+  el("burger").setAttribute("aria-expanded",String(open));
+  document.body.classList.toggle("menu-open",open);
+  var mc=el("mcta"); if(mc) mc.style.display = open ? "none" : "";
+  if(open){ el("findp").hidden=true; el("find").setAttribute("aria-expanded","false"); }
+}
 el("burger").addEventListener("click",function(e){
   e.stopPropagation();
-  var m=el("mob"), open=!m.hidden;
-  m.hidden=open; el("burger").setAttribute("aria-expanded",String(!open));
-  /* the sheet covers the screen now, so the page behind it must not scroll, and the
-     standing action must not sit on top of it */
-  document.body.classList.toggle("menu-open",!open);
-  var mc=el("mcta"); if(mc) mc.style.display = open ? "" : "none";
-  if(!open){ el("findp").hidden=true; el("find").setAttribute("aria-expanded","false"); }
+  setMenu(el("mob").hidden);
+});
+document.addEventListener("click",function(e){
+  var m=el("mob");
+  if(!m || m.hidden) return;
+  if(m.contains(e.target) || el("burger").contains(e.target)) return;
+  setMenu(false);
+});
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Escape") return;
+  var m=el("mob");
+  if(m && !m.hidden){ setMenu(false); el("burger").focus(); }
 });
 document.addEventListener("click",function(e){
   var a=e.target.closest(".mob a");
