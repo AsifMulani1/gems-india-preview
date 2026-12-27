@@ -2308,8 +2308,17 @@ function setHead(seg,title,social){
 }
 /* GA4 is configured in the shell and counts the first page itself. A route
    change inside the app is invisible to it unless we say so. */
+/* GEMS run the group site and all eleven campus sites through one GA4 property,
+   and tell them apart by two parameters on every event: the campus sites send
+   their own key and name, the group site sends "brand". Reporting that already
+   splits by campus sees an event without these as neither. */
+var GA_SITE={campus:"brand",campus_name:"GEMS Education India"};
 function track(name,params){
-  if(typeof gtag==="function") gtag("event",name,params||{});
+  if(typeof gtag!=="function") return;
+  var p={}, k;
+  for(k in GA_SITE) p[k]=GA_SITE[k];
+  for(k in (params||{})) p[k]=params[k];
+  gtag("event",name,p);
 }
 
 function pLeadership(){
@@ -3409,8 +3418,8 @@ function render(){
   el("find").setAttribute("aria-expanded","false");
   fixLinks();
   window.scrollTo(0,0);
-  /* GA4 counts the first page from the shell. Every route change after that is
-     invisible to it unless the router says so. */
+  /* Every page_view on this site comes from here, the first one included: the
+     tag is configured with send_page_view off so this is not counted twice. */
   track("page_view",{page_path:urlFor(seg),page_title:document.title,
                      page_location:absUrl(seg)});
 }
@@ -3426,14 +3435,22 @@ function render(){
    Both keys are public by design, because both are sent from the browser. The
    CRM reads the campus and the source off the key, so a key lifted from this
    bundle cannot file an enquiry against another school. */
-var CRM_ENDPOINT="https://gemseducation.m.frappe.cloud/api/method/gems_crm.capture.api.submit", CRM_KEY="",
+var CRM_ENDPOINT="https://gemseducation.m.frappe.cloud/api/method/gems_crm.capture.api.submit", CRM_KEYS={},
     W3F_KEY="", INBOX="info@gemsedu.in";
+/* One key per campus, because the CRM reads the campus off the key. The lookup
+   is on the select's own value, "brand|city", and the map is written out in
+   full rather than derived: three of our city names are not the CRM's, and a
+   near miss would file a family against the wrong school in silence.
+   Four open campuses have no key yet. Those enquiries reach the admissions
+   inbox and not the CRM, which is what every enquiry on the live site does
+   today, so it is where we are and not a step back. */
+function captureKey(sel){ return (CRM_KEYS && CRM_KEYS[sel]) || ""; }
 
 function enquiryData(f){
   function v(id){ var e=el(id); return e ? String(e.value||"").trim() : ""; }
   var campus=v("fcam"), parts=campus.split("|");
   return {name:v("fn"), phone:v("fp"), email:v("fe"), grade:v("fgr"),
-          year:v("fyr"), message:v("fm"),
+          year:v("fyr"), message:v("fm"), sel:campus,
           campus:campus ? parts[0]+", "+parts[1] : ""};
 }
 /* Where the family came from, read off the address they arrived on. A visitor
@@ -3462,8 +3479,9 @@ function sendEnquiry(d){
     "Campus":d.campus||"not stated", "Grade":d.grade||"not stated",
     "Admission year":d.year||"not stated", "Message":d.message||"",
     "Arrived on":location.pathname, "Referrer":document.referrer||"direct"}));
-  if(CRM_KEY){
-    var crm={key:CRM_KEY, mobile:d.phone, first_name:d.name, email:d.email,
+  var ck=captureKey(d.sel);
+  if(ck){
+    var crm={key:ck, mobile:d.phone, first_name:d.name, email:d.email,
       grade_applied:d.grade,
       message:"From the group website: "+(d.campus||"no campus chosen")+
               (d.year?", intake "+d.year:"")+(d.message?". "+d.message:"")};
@@ -3519,7 +3537,7 @@ function wireForm(){
         s.className="said ok";
         s.textContent="Thank you, "+d.name+". Your enquiry is with the admissions team"+
           (REPLY_SLA?" and they reply within "+REPLY_SLA:"")+".";
-        track("generate_lead",{campus:d.campus||"not stated",
+        track("generate_lead",{enquiry_campus:d.campus||"not stated",
           grade:d.grade||"not stated", admission_year:d.year||"not stated"});
         f.reset();
       } else {
