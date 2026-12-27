@@ -6,7 +6,7 @@ var FLAGS = {"ARE":"/gems-india-preview/a/flag-ARE.60dd5188.svg","CYP":"/gems-in
 var FACES = {"arunachalam":"/gems-india-preview/a/face-arunachalam.5e96b80c.webp","chitnis":"/gems-india-preview/a/face-chitnis.07694850.webp","francis":"/gems-india-preview/a/face-francis.669a2ad8.webp","joshi":"/gems-india-preview/a/face-joshi.f0396205.webp","kapadne":"/gems-india-preview/a/face-kapadne.af95e43a.webp","krishnakumar":"/gems-india-preview/a/face-krishnakumar.e3f85cfe.webp","mehrotra":"/gems-india-preview/a/face-mehrotra.d7dc2180.webp","modi":"/gems-india-preview/a/face-modi.c9734180.webp","murli":"/gems-india-preview/a/face-murli.14ed8209.webp","pahuja":"/gems-india-preview/a/face-pahuja.6863c7b5.webp","pandey":"/gems-india-preview/a/face-pandey.826a1a35.webp","panjabi":"/gems-india-preview/a/face-panjabi.c4066e21.webp","pawar":"/gems-india-preview/a/face-pawar.ae3e6bd9.webp","shinde":"/gems-india-preview/a/face-shinde.f040b1e9.webp","sukhani":"/gems-india-preview/a/face-sukhani.06a86c24.webp","tarsem":"/gems-india-preview/a/face-tarsem.d1eee928.webp","tomar":"/gems-india-preview/a/face-tomar.54ad5a4e.webp","vohra":"/gems-india-preview/a/face-vohra.1d47e79f.webp","vora":"/gems-india-preview/a/face-vora.427e1c31.webp","yadav":"/gems-india-preview/a/face-yadav.6cd296f4.webp","varkey":"/gems-india-preview/a/face-varkey.dbe2e042.jpg"};
 var SG = {"belong":"/gems-india-preview/a/life-belong.2d44dc29.jpg","chem":"/gems-india-preview/a/life-chem.a387154a.jpg","dance":"/gems-india-preview/a/life-dance.50791a8e.jpg","hero":"/gems-india-preview/a/life-hero.ada014bb.jpg","library":"/gems-india-preview/a/life-library.88476d0d.jpg","skate":"/gems-india-preview/a/life-skate.fa8e7451.jpg"};
 var OGIMG = "/gems-india-preview/a/og.e557ee82.jpg";
-var HOME_HTML = "<section class=\"hero\">\n  <div class=\"media\">\n    <img id=\"shot\" alt=\"Students at a GEMS campus\">\n    <!-- the film is decoration over a poster that already says the same thing,\n         so its address is held back and fetched later, by the script below, and\n         only where it is worth 1.4 MB of somebody's data -->\n    <video id=\"bv\" muted loop playsinline preload=\"none\" poster=\"/gems-india-preview/a/full_poster.02aafc4c.jpg\"\n      data-src=\"/gems-india-preview/a/full.873407ef.mp4\" aria-hidden=\"true\"></video>\n  </div>\n  <div class=\"band\">\n    <span class=\"rule top\"></span>\n    <div class=\"line\">\n      <div class=\"track\">\n        <h1>We see genius in <b>every child</b><i class=\"sep\">&nbsp;&middot;&nbsp;</i></h1>\n        <span aria-hidden=\"true\">We see genius in <b>every child</b><i class=\"sep\">&nbsp;&middot;&nbsp;</i></span>\n      </div>\n    </div>\n    <span class=\"rule bot\"></span>\n  </div>\n\n  <div class=\"under\">\n    <span class=\"kick\" id=\"kick\"><i></i>GEMS Education India</span>\n    <a class=\"cta\" href=\"#/schools\">Find your school\n      <svg viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M2 7h10M8 3l4 4-4 4\"/></svg>\n    </a>\n  </div>\n</section>\n\n<section class=\"atlas\" id=\"atlas\">\n  <div class=\"stage\">\n    <div class=\"copy\" id=\"atlasCopy\">\n      <h2><b id=\"atlasN\">0</b> schools<br><b id=\"atlasC\">0</b> cities</h2>\n      <p class=\"more\"><b id=\"atlasS\">0</b> states &nbsp;&middot;&nbsp; <b id=\"atlasB\">0</b> boards</p>\n      <p class=\"sub\">Part of GEMS Education, one of the world's largest and most diverse K-12 education providers.</p>\n      <a class=\"cta\" href=\"#/schools\">Find your school\n        <svg viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M2 7h10M8 3l4 4-4 4\"/></svg>\n      </a>\n    </div>\n    <div class=\"map\" id=\"atlasMap\"></div>\n    <div class=\"pills\" id=\"atlasPills\"></div>\n  </div>\n</section>\n\n\n\n<section class=\"brands\">\n  <div class=\"in\">\n    <h2 id=\"bhead\"><b>Five boards</b>, one group.</h2>\n    <p class=\"blede\" id=\"blede\"></p>\n    <div class=\"boards\" id=\"boards\"></div>\n    <!-- --s draws every mark to the same optical AREA rather than the same height:\n         a 5:1 wordmark and a 1.66:1 crest cannot share a height and look equal.\n         Same method as the wall on /brands. -->\n    <div class=\"marks\" id=\"marks\"></div>\n    <div class=\"acts\">\n      <a class=\"pri\" href=\"#/brands\">All school brands</a>\n      <a class=\"sec\" href=\"#/schools\">Find a school near you</a>\n    </div>\n  </div>\n</section>\n\n\n<!-- This slot used to carry five value cards: three photographs, two line icons,\n     1060px tall, and not one checkable fact. It sat directly under the curricula\n     counters, which made it the third rounded grey card grid in a row. One image,\n     one line and one link instead. The line is GEMS' own published wording, so the\n     section claims nothing that cannot be sourced, and it keeps a child on the page\n     between the hero and the founder. -->\n<section class=\"bleed\">\n  <img src=\"/gems-india-preview/a/sc-corridor.f57aff30.jpg\" alt=\"Two students reading together at GEMS Modern Academy\" loading=\"lazy\">\n  <span class=\"sc\"></span>\n  <div class=\"cp\"><div class=\"in\">\n    <span class=\"ov\">What a school is for</span>\n    <q>Every child has the potential to achieve <b>extraordinary things</b>.</q>\n    <a class=\"go\" href=\"#/life\">Life at GEMS <span aria-hidden=\"true\">&rarr;</span></a>\n  </div></div>\n</section>\n\n<section class=\"fnd\">\n  <div class=\"in\">\n    <div class=\"ph\"><img id=\"fnd\" alt=\"Sunny Varkey, Founder, GEMS Education\"></div>\n    <div>\n      <blockquote>Education is the foundation of a brighter tomorrow, and at GEMS Education, we are not just teaching students for today. <b>We are preparing them for the future.</b></blockquote>\n      <div class=\"by\"><i></i><span><b>Sunny Varkey</b><span>Founder, GEMS Education</span></span></div>\n      <div class=\"acts dark-acts\">\n        <a class=\"pri\" href=\"#/about\">About GEMS</a>\n        <a class=\"sec\" href=\"#/leadership\">Leadership team</a>\n      </div>\n    </div>\n  </div>\n</section>\n\n<section class=\"close\">\n  <div class=\"in\">\n    <div>\n      <h2><b>Find the school</b> nearest you.</h2>\n    </div>\n    <div class=\"acts\">\n      <a class=\"cbtn\" href=\"#/schools\">Explore our schools</a>\n      <a class=\"clink\" href=\"#/waitlist\">Join the admission waitlist</a>\n    </div>\n  </div>\n</section>\n\n";
+var HOME_HTML = "<section class=\"hero\">\n  <div class=\"media\">\n    <img id=\"shot\" alt=\"Students at a GEMS campus\">\n    <!-- the film is decoration over a poster that already says the same thing,\n         so its address is held back and fetched later, by the script below, and\n         only where it is worth 1.4 MB of somebody's data -->\n    <video id=\"bv\" muted loop playsinline preload=\"none\" poster=\"/gems-india-preview/a/full_poster.02aafc4c.jpg\"\n      data-src=\"/gems-india-preview/a/full.873407ef.mp4\" aria-hidden=\"true\"></video>\n  </div>\n  <div class=\"band\">\n    <span class=\"rule top\"></span>\n    <div class=\"line\">\n      <div class=\"track\">\n        <h1>We see genius in <b>every child</b><i class=\"sep\">&nbsp;&middot;&nbsp;</i></h1>\n        <span aria-hidden=\"true\">We see genius in <b>every child</b><i class=\"sep\">&nbsp;&middot;&nbsp;</i></span>\n      </div>\n    </div>\n    <span class=\"rule bot\"></span>\n  </div>\n\n  <div class=\"under\">\n    <span class=\"kick\" id=\"kick\"><i></i>GEMS Education India</span>\n    <a class=\"cta\" href=\"#/schools\">Find your school\n      <svg viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M2 7h10M8 3l4 4-4 4\"/></svg>\n    </a>\n  </div>\n</section>\n\n<section class=\"atlas\" id=\"atlas\">\n  <div class=\"stage\">\n    <div class=\"copy\" id=\"atlasCopy\">\n      <h2><b id=\"atlasN\">0</b> schools<br><b id=\"atlasC\">0</b> cities</h2>\n      <p class=\"more\"><b id=\"atlasS\">0</b> states &nbsp;&middot;&nbsp; <b id=\"atlasB\">0</b> boards</p>\n      <p class=\"sub\">Part of GEMS Education, one of the world's largest and most diverse K-12 education providers.</p>\n      <p class=\"sub mission\">At GEMS Education, we believe every child carries a unique spark\n        of genius. Our mission is to nurture that potential through world-class learning,\n        holistic development and a strong cultural foundation, preparing students to thrive\n        in a rapidly changing world.</p>\n      <a class=\"cta\" href=\"#/schools\">Find your school\n        <svg viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M2 7h10M8 3l4 4-4 4\"/></svg>\n      </a>\n    </div>\n    <div class=\"map\" id=\"atlasMap\"></div>\n    <div class=\"pills\" id=\"atlasPills\"></div>\n  </div>\n</section>\n\n\n\n<section class=\"brands\">\n  <div class=\"in\">\n    <h2 id=\"bhead\"><b>Five boards</b>, one group.</h2>\n    <p class=\"blede\" id=\"blede\"></p>\n    <div class=\"boards\" id=\"boards\"></div>\n    <!-- --s draws every mark to the same optical AREA rather than the same height:\n         a 5:1 wordmark and a 1.66:1 crest cannot share a height and look equal.\n         Same method as the wall on /brands. -->\n    <div class=\"marks\" id=\"marks\"></div>\n    <div class=\"acts\">\n      <a class=\"pri\" href=\"#/brands\">All school brands</a>\n      <a class=\"sec\" href=\"#/schools\">Find a school near you</a>\n    </div>\n  </div>\n</section>\n\n\n<!-- This slot used to carry five value cards: three photographs, two line icons,\n     1060px tall, and not one checkable fact. It sat directly under the curricula\n     counters, which made it the third rounded grey card grid in a row. One image,\n     one line and one link instead. The line is GEMS' own published wording, so the\n     section claims nothing that cannot be sourced, and it keeps a child on the page\n     between the hero and the founder. -->\n<section class=\"bleed\">\n  <img src=\"/gems-india-preview/a/sc-corridor.f57aff30.jpg\" alt=\"Two students reading together at GEMS Modern Academy\" loading=\"lazy\">\n  <span class=\"sc\"></span>\n  <div class=\"cp\"><div class=\"in\">\n    <span class=\"ov\">What a school is for</span>\n    <q>Every child has the potential to achieve <b>extraordinary things</b>.</q>\n    <a class=\"go\" href=\"#/life\">Life at GEMS <span aria-hidden=\"true\">&rarr;</span></a>\n  </div></div>\n</section>\n\n<section class=\"fnd\">\n  <div class=\"in\">\n    <div class=\"ph\"><img id=\"fnd\" alt=\"Sunny Varkey, Founder, GEMS Education\"></div>\n    <div>\n      <blockquote>Education is the foundation of a brighter tomorrow, and at GEMS Education, we are not just teaching students for today. <b>We are preparing them for the future.</b> With our unique blend of global curricula, industry collaborations and hands-on learning, we are committed to shaping leaders who will drive change and innovation in a rapidly evolving world.</blockquote>\n      <div class=\"by\"><i></i><span><b>Sunny Varkey</b><span>Founder, GEMS Education</span></span></div>\n      <div class=\"acts dark-acts\">\n        <a class=\"pri\" href=\"#/about\">About GEMS</a>\n        <a class=\"sec\" href=\"#/leadership\">Leadership team</a>\n      </div>\n    </div>\n  </div>\n</section>\n\n<section class=\"hnews\">\n  <div class=\"in\">\n    <div class=\"hnh\">\n      <h2><b>News</b> and updates.</h2>\n      <a class=\"go\" href=\"#/news\">All news and events <span aria-hidden=\"true\">&rarr;</span></a>\n    </div>\n    <div class=\"hnrow\" id=\"hnrow\"></div>\n  </div>\n</section>\n\n<section class=\"close\">\n  <div class=\"in\">\n    <div>\n      <h2><b>Find the school</b> nearest you.</h2>\n    </div>\n    <div class=\"acts\">\n      <a class=\"cbtn\" href=\"#/schools\">Explore our schools</a>\n      <a class=\"clink\" href=\"#/waitlist\">Join the admission waitlist</a>\n    </div>\n  </div>\n</section>\n\n";
 
 function setSrc(id,v){var e=document.getElementById(id); if(e) e.src=v;}
 function initHome(){
@@ -305,7 +305,9 @@ buildAtlas();
     function num(v){ return v<10 ? WORD[v] : String(v); }
     function cap(t){ return t.charAt(0).toUpperCase()+t.slice(1); }
     lede.textContent = cap(num(BRANDS.length))+" school brands, "+F.schools+
-      " campuses in "+num(F.cities)+" Indian cities.";
+      " campuses in "+num(F.cities)+" Indian cities. Diverse curricula and learning "+
+      "pathways, from early learning to advanced academic programmes, preparing students "+
+      "for success in a rapidly evolving world.";
   }
   /* the tiles are built from the curricula that are actually taught, and counted
      per campus rather than per brand: GEMS Modern Academy teaches CBSE at Coimbatore
@@ -361,6 +363,24 @@ buildAtlas();
   };
   if(document.readyState==="complete") go();
   else window.addEventListener("load",go,{once:true});
+})();
+
+/* News on the home page. The live home page carries one News, one Event and one
+   Blog, and this page had none at all. Each opens where GEMS publishes it; we
+   hold no copy of any of them. */
+(function(){
+  var row=document.getElementById("hnrow");
+  if(!row || typeof NEWS==="undefined") return;
+  var pick=["News","Events","Blog"].map(function(kind){
+    return NEWS.filter(function(n){ return n[1]===kind; })[0];
+  }).filter(Boolean);
+  row.innerHTML=pick.map(function(n){
+    return '<a href="'+newsHref(n)+'" target="_blank" rel="noopener">'+
+      '<span class="im"><img src="'+IMGS[n[3]]+'" alt="'+esc(n[0])+'" loading="lazy"></span>'+
+      '<span class="k">'+esc(n[1])+' \u00b7 '+esc(n[2])+'</span>'+
+      '<span class="t">'+esc(n[0])+EXTICON+'</span>'+
+      (n[4]?'<span class="d">'+esc(n[4])+'</span>':'')+'</a>';
+  }).join("");
 })();
 
 }
@@ -705,19 +725,33 @@ var LEADERS=[
  ["Mukund Shinde","General Manager, Procurement","shinde"],
  ["Swati Tomar","General Manager, Events & Engagement","tomar"]
 ];
+/* Every item here is published by GEMS, and the seventh field is the page it is
+   published on, so a reader can always reach the full text. We hold none of it
+   ourselves: these used to open a page of ours carrying a headline and one line,
+   which told a reader the text was GEMS' without saying where to find it.
+   An estate: path is a page on gemseducationindia.com itself. */
 var NEWS=[
- /* [headline, kind, date, image, summary, source] */
+ /* [headline, kind, date, image, summary, source, url] */
  ["Academic Excellence Across the Board: GEMS Students Deliver Another Year of Strong CBSE Results",
-  "News","14 May 2026","micro","","Group"],
+  "News","14 May 2026","micro","","Group",
+  "https://www.gemseducation.com/en/News-and-Events/News/Academic-Excellence-Across-the-Board-GEMS-Students-Deliver-Another-Year-of-Strong-CBSE-Results"],
  ["GEMS Education schools deliver exceptional CBSE Class 10 results, with 100% pass rate",
-  "News","17 April 2026","library","","Group"],
+  "News","17 April 2026","library","","Group",
+  "https://www.gemseducation.com/en/News-and-Events/News/GEMS-Education-schools-deliver-exceptional-CBSE-Class-10-results"],
  ["Global Teacher Prize winner announced","News","13 February 2025","excellence",
-  "Mansour Al Mansour wins the one million dollar prize for innovation with AI and VR in classrooms, and for his commitment to educating orphans and prisoners.","India"],
+  "Mansour Al Mansour wins the one million dollar prize for innovation with AI and VR in classrooms, and for his commitment to educating orphans and prisoners.","India",
+  "https://globalteacherprize.org/pages/Mansour-Al-Mansour"],
  ["NLP Certificate Programme","Events","10 April 2025","corridor",
-  "A certificate programme equipping educators with strategies for communication, engagement and classroom management.","India"],
+  "A certificate programme equipping educators with strategies for communication, engagement and classroom management.","India",
+  "https://www.instagram.com/p/DHSNsfORIew/"],
  ["The Story of Becoming","Blog","6 November 2025","dance",
-  "Reimagining education for creative minds.","India"]
+  "Reimagining education for creative minds.","India",
+  "estate:blogs/the-story-of-becoming"]
 ];
+/* the address of a news item, wherever GEMS publishes it */
+function newsHref(n){
+  return n[6].indexOf("estate:")===0 ? ESTATE+n[6].slice(7) : n[6];
+}
 
 /* group announcements, as published on gemseducation.com */
 var GNEWS=[
@@ -819,10 +853,6 @@ function pathSegs(){
   if(a.length) a[0]=UNSLUG[a[0]]||a[0];
   return a;
 }
-/* a headline makes an unusable slug, so the address takes its first eight words */
-function newsSlug(n){ return slug(n[0].split(/\s+/).slice(0,8).join(" ")); }
-function newsBy(s){ for(var i=0;i<NEWS.length;i++) if(newsSlug(NEWS[i])===s) return NEWS[i];
-  return null; }
 function brandBy(s){for(var i=0;i<BRANDS.length;i++) if(BRANDS[i][0]===s) return BRANDS[i]; return null;}
 function campusesIn(city){return network().filter(function(r){return r[1]===city;});}
 function allCities(){var m={};network().forEach(function(r){m[r[1]]=1;});return Object.keys(m).sort();}
@@ -2189,9 +2219,9 @@ function describe(seg){
     var r=c.r;
     return clip(r[0]+" in "+r[1]+", teaching "+andList(curOfCampus(r))+
       (r[6]?", "+r[6]:"")+". Address, admissions and how to reach the campus.",158); }
-  if(seg[0]==="news" && seg[1]){ var a=newsBy(seg[1]);
-    return a ? fill(a[4]||a[0], a[1]+" from GEMS Education India, "+a[2]+".")
-             : "That page does not exist."; }
+  if(seg[0]==="waitlist" && seg[1]){ var wc=campusBy(seg[1]);
+    if(wc) return clip("Register your interest in a place at "+wc.r[0]+" in "+
+      wc.r[1]+". One form, and it reaches that campus' admissions team.",158); }
   if(seg[0]==="brands" && seg[1]){
     var cur=boards().filter(function(b){ return slug(b)===seg[1]; })[0];
     if(cur) return clip("Every GEMS school in India teaching "+cur+
@@ -2207,7 +2237,7 @@ var UNDER={brand:["brands","School brands"],brands:["brands","School brands"],
 function trail(seg,title){
   var t=[["Home",absUrl([])]];
   if(!seg.length) return t;
-  var up=seg.length>1 ? UNDER[seg[0]] : (UNDER[seg[0]] && seg[0]!=="news" ? UNDER[seg[0]] : null);
+  var up=seg.length>1 ? UNDER[seg[0]] : null;
   if(up && up[0]!==seg[0]) t.push([up[1],absUrl([up[0]])]);
   t.push([title.split(" | ")[0],absUrl(seg)]);
   return t;
@@ -2243,12 +2273,6 @@ function ldCampus(seg){
   if(cur.length) o.description=andList(cur)+" at "+r[1]+".";
   return o;
 }
-function ldArticle(seg){
-  var a=newsBy(seg[1]); if(!a) return null;
-  return {"@context":"https://schema.org","@type":"NewsArticle","headline":clip(a[0],110),
-    "datePublished":a[2],"url":absUrl(seg),"image":ORIGIN+(IMGS[a[3]]||OGIMG),
-    "publisher":{"@id":ORIGIN+BASE+"#organisation"}};
-}
 var FULLTITLE="";
 function setHead(seg,title,social){
   var url=absUrl(seg), desc=describe(seg), img=ORIGIN+(OGIMG||IMGS.shot);
@@ -2275,8 +2299,7 @@ function setHead(seg,title,social){
   if(tr.length>1) ld.push({"@context":"https://schema.org","@type":"BreadcrumbList",
     "itemListElement":tr.map(function(x,i){
       return {"@type":"ListItem","position":i+1,"name":x[0],"item":x[1]}; })});
-  var extra = seg[0]==="campus" ? ldCampus(seg)
-            : (seg[0]==="news"&&seg[1]) ? ldArticle(seg) : null;
+  var extra = seg[0]==="campus" ? ldCampus(seg) : null;
   if(extra) ld.push(extra);
   var s=document.getElementById("ld");
   if(!s){ s=document.createElement("script"); s.type="application/ld+json"; s.id="ld";
@@ -2534,55 +2557,33 @@ function pNews(){
   var KINDS=["All","News","Events","Blog"];
   var top0=NEWS[0], rest=NEWS.slice(1);
   function card(n){
-    return '<a class="card" href="#/news/'+newsSlug(n)+'" data-kind="'+n[1]+'">'+
+    return '<a class="card" href="'+newsHref(n)+'" data-kind="'+n[1]+'"'+
+      ' target="_blank" rel="noopener">'+
       '<span class="im"><img src="'+IMGS[n[3]]+'" alt="'+esc(n[0])+'" loading="lazy"></span>'+
       '<span class="k">'+esc(n[1])+' &middot; '+esc(n[2])+'</span>'+
-      '<span class="t">'+esc(n[0])+'</span>'+
+      '<span class="t">'+esc(n[0])+EXTICON+'</span>'+
       (n[4]?'<span class="d">'+esc(n[4])+'</span>':'')+'</a>';
   }
   return head([["Home","#/"],["News and events",null]],'<b>Newsroom</b>',
     "Announcements, events and writing from across GEMS Education and our Indian campuses.")+
     blk("",'<div class="nfil">'+KINDS.map(function(k,i){
         return '<button data-fil="'+k+'"'+(i===0?' class="on"':'')+'>'+k+'</button>';}).join("")+'</div>'+
-      '<a class="nlead" href="#/news/'+newsSlug(top0)+'" data-kind="'+top0[1]+'">'+
+      '<a class="nlead" href="'+newsHref(top0)+'" data-kind="'+top0[1]+'"'+
+        ' target="_blank" rel="noopener">'+
         '<span class="im"><img src="'+IMGS[top0[3]]+'" alt="'+esc(top0[0])+'"></span>'+
         '<span class="k">'+esc(top0[1])+' &middot; '+esc(top0[2])+'</span>'+
-        '<span class="t">'+esc(top0[0])+'</span></a>'+
+        '<span class="t">'+esc(top0[0])+EXTICON+'</span></a>'+
       '<div class="grid3">'+rest.map(card).join("")+'</div>')+
     blk("alt",lead('<b>More from</b> GEMS Education.')+
       '<div class="nlist">'+GNEWS.map(function(g){
         return '<div class="mo">'+esc(g[0])+'</div>'+g[1].map(function(r){
           return '<div class="nrow flat"><span class="dt">'+esc(r[0])+'</span>'+
             '<span class="hl">'+esc(r[1])+'</span></div>';}).join("");}).join("")+'</div>'+
-      '<div class="fnotes"><p>Indian campus items as published on gemseducationindia.com, '+
-      'each on its own page. Group announcements as published on gemseducation.com; those '+
-      'are headlines only, so they are listed rather than linked.</p></div>');
+      '<div class="fnotes"><p>Every item above opens where GEMS publishes it. '+
+      'Group announcements below are as published on gemseducation.com; those are '+
+      'headlines only, so they are listed rather than linked.</p></div>');
 }
 
-
-/* one address per Indian campus item. the newsroom used to point all 22 headlines
-   at itself, so no story could be linked to, shared or indexed. */
-function pArticle(s){
-  var n=newsBy(s);
-  if(!n) return p404();
-  var others=NEWS.filter(function(x){ return x!==n; }).slice(0,3);
-  return head([["Home","#/"],["News and events","#/news"],[n[1],null]],
-    esc(n[0]), esc(n[2])+" \u00b7 "+esc(n[5]))+
-    '<section class="blk art"><div class="in">'+
-      '<figure class="ah"><img src="'+IMGS[n[3]]+'" alt="'+esc(n[0])+'"></figure>'+
-      (n[4] ? '<p class="alede">'+esc(n[4])+'</p>' : '')+
-      '<p class="anote">Published by '+esc(n[5])+' on '+esc(n[2])+'. '+
-        'The full text of this item comes from GEMS.</p>'+
-      '<div class="amore"><h2>More from the newsroom</h2>'+
-        '<div class="acols">'+others.map(function(x){
-          return '<a href="#/news/'+newsSlug(x)+'"><span class="k">'+esc(x[1])+' &middot; '+
-            esc(x[2])+'</span><span class="t">'+esc(x[0])+'</span></a>';}).join("")+'</div>'+
-        '<p class="aback"><a href="#/news">All news and events</a>'+
-        '<a href="#/schools">Our schools</a>'+
-        '<a href="#/about">About GEMS Education</a></p>'+
-      '</div>'+
-    '</div></section>';
-}
 
 /* ======================= motion =======================
    One observer per render. Sections rise as they enter; grids stagger their
@@ -3355,10 +3356,6 @@ function render(){
     /* the title is the phrase a parent searches, not the brand name */
     title=_c ? (curOfCampus(_c.r).join(", ")+
                 " School in "+_c.r[1]+" | "+_c.r[0]) : "Page not found"; }
-  else if(seg[0]==="news" && seg[1]){ var _a=newsBy(seg[1]); html=pArticle(seg[1]);
-    /* the headline stays whole on the page and on the share card; the title tag
-       is what Google cuts at about sixty, so it is cut here on a word */
-    title=_a ? clip(_a[0],57) : "Page not found"; if(_a) FULLTITLE=_a[0]; }
   else if(ROUTES[seg[0]]){
     /* #/brands/cambridge is the brands page with Cambridge already chosen, not a
        route of its own: a parent who picked a curriculum on the home page has
@@ -3368,7 +3365,13 @@ function render(){
     html=ROUTES[seg[0]][0](); title=ROUTES[seg[0]][1];
     if(seg[0]==="brands" && seg[1]){
       var _cu=boards().filter(function(b){ return slug(b)===seg[1]; })[0];
-      if(_cu) title=_cu+" schools in India"; } }
+      if(_cu) title=_cu+" schools in India"; }
+    /* and the same for a campus: #/waitlist/<campus> is the one form with that
+       campus already chosen, which is the page a parent searching that school's
+       admissions should land on, so it needs its own title or it is a duplicate */
+    if(seg[0]==="waitlist" && seg[1]){
+      var _wc=campusBy(seg[1]);
+      if(_wc) title="Admission enquiry, "+_wc.r[0]+", "+_wc.r[1]; } }
   else { html=p404(); title="Page not found"; }
 
   /* the suffix only earns its characters when the title does not already name the

@@ -108,6 +108,26 @@ button,a{font:inherit;color:inherit;background:none;border:0;text-decoration:non
 .cta:hover{background:var(--line);color:#04223A}
 .cta svg{width:14px;height:14px}
 @media(max-width:700px){.under{flex-direction:column;align-items:flex-start;gap:16px}}
+.hnews{padding:clamp(64px,8vw,104px) 0;background:#F1F1F1;color:var(--navy)}
+.hnews .in{max-width:1520px;margin:0 auto;padding-inline:clamp(18px,3vw,40px)}
+.hnews h2{margin:0;font-size:clamp(26px,3.4vw,46px);font-weight:300;
+  letter-spacing:-.035em;line-height:1.08}
+.hnews h2 b{font-weight:700}
+.hnews .go{color:var(--navy);font-size:13.5px;font-weight:700;text-decoration:none}
+.hnews .go:hover{text-decoration:underline;text-underline-offset:3px}
+.hnh{display:flex;align-items:baseline;justify-content:space-between;gap:24px;
+  flex-wrap:wrap;margin-bottom:clamp(26px,3vw,40px)}
+.hnrow{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2vw,28px)}
+.hnrow a{display:flex;flex-direction:column;gap:12px;color:inherit}
+.hnrow .im{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:14px;
+  background:rgba(0,43,100,.12)}
+.hnrow .im img{width:100%;height:100%;object-fit:cover;display:block}
+.hnrow .k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(0,43,100,.72)}
+.hnrow .t{font-size:clamp(16px,1.5vw,19px);font-weight:600;line-height:1.32}
+.hnrow .d{font-size:14px;font-weight:300;line-height:1.55;color:rgba(0,43,100,.72)}
+.hnrow a:hover .t{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:860px){.hnrow{grid-template-columns:1fr}}
 
 /* ---------- statement ---------- */
 
